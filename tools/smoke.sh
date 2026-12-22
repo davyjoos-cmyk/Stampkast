@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -euo pipefail
+mkdir -p shots
+adb install -r android/app/build/outputs/apk/debug/app-debug.apk
+adb shell pm grant be.stampkast.app android.permission.RECORD_AUDIO
+adb shell am start -W -n be.stampkast.app/.MainActivity
+sleep 12
+adb exec-out screencap -p > shots/1-start.png
+PID=$(adb shell pidof be.stampkast.app | tr -d '\r')
+adb forward tcp:9222 "localabstract:webview_devtools_remote_$PID"
+R=0; node tools/smoke.mjs || R=1
+adb exec-out screencap -p > shots/2-live.png
+adb shell input keyevent KEYCODE_BACK; sleep 2
+adb exec-out screencap -p > shots/3-na-terug.png
+echo "Bewaarde bestanden:"; adb shell ls -l /sdcard/Download/Stampkast || R=1
+adb shell dumpsys activity activities | grep -m1 -i "ResumedActivity" | tee shots/actief.txt
+grep -q stampkast shots/actief.txt || { echo "FOUT: de terugknop sloot de app in plaats van het speelscherm"; R=1; }
+adb logcat -d | grep -iE "AndroidRuntime|Stampkast|chromium.*(CONSOLE|ERROR)" | tail -60 > shots/log.txt || true
+cat shots/log.txt
+exit $R

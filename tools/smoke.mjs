@@ -1,0 +1,23 @@
+// Bedient de echte app in een emulator via de WebView-debugger en controleert of ze werkt.
+const list = await (await fetch('http://127.0.0.1:9222/json')).json();
+const t = list.find(x => x.url.includes('/assets/www/')); if (!t) throw Error('pagina niet gevonden: ' + JSON.stringify(list));
+const ws = new WebSocket(t.webSocketDebuggerUrl); await new Promise((r, j) => { ws.onopen = r; ws.onerror = j; });
+let id = 0; const wait = new Map(), errors = [];
+ws.onmessage = m => { const d = JSON.parse(m.data); if (d.id) wait.get(d.id)(d); else if (d.method === 'Runtime.exceptionThrown') errors.push(d.params.exceptionDetails.exception?.description || d.params.exceptionDetails.text); };
+const send = (method, params = {}) => new Promise(r => { wait.set(++id, r); ws.send(JSON.stringify({ id, method, params })); });
+const run = async e => { const r = await send('Runtime.evaluate', { expression: `(async()=>{${e}})()`, awaitPromise: true, returnByValue: true, userGesture: true }); if (r.result.exceptionDetails) throw Error(e + ' -> ' + (r.result.exceptionDetails.exception?.description || r.result.exceptionDetails.text)); return r.result.result.value; };
+const sleep = ms => new Promise(r => setTimeout(r, ms)), ok = (n, v) => { console.log((v ? 'ok    ' : 'FOUT  ') + n); if (!v) process.exitCode = 1; };
+const msg = async (re, s = 60) => { let m = ''; for (let i = 0; i < s * 2; i++) { m = await run(`return document.getElementById('msg2').textContent`); if (re.test(m)) return m; await sleep(500); } return 'TE LAAT: ' + m; };
+await send('Runtime.enable');
+console.log(await run('return navigator.userAgent'));
+ok('lettertypes uit de app', await run(`await document.fonts.ready;return document.fonts.check('16px Figtree')&&[...document.fonts].some(f=>f.status==='loaded')`));
+await run(`document.getElementById('play').click()`); await sleep(2500);
+ok('beat loopt', await run(`return document.getElementById('play').textContent==='Stop'&&document.querySelectorAll('.now').length>0`));
+await run(`document.getElementById('play').click();document.querySelector('#tabs [data-n="5"]').click()`);
+for (const [b, re] of [['exp', /Klaar: .*json/], ['expA', /Klaar: .*alles/], ['mp3', /Klaar: .*mp3/], ['zipb', /Klaar: .*zip/]]) { await run(`document.getElementById('msg2').textContent='';document.getElementById('${b}').click()`); const m = await msg(re, 150); ok(b + ': ' + m, re.test(m)); }
+ok('deelknop', await run(`return !document.getElementById('share-last').hidden`));
+await run(`document.getElementById('golive').click()`); await sleep(1200);
+ok('speelscherm open', await run(`return !document.getElementById('live').hidden`));
+ok('microfoon', await run(`try{const s=await navigator.mediaDevices.getUserMedia({audio:true});s.getTracks().forEach(t=>t.stop());return true}catch(e){return false}`));
+ok('geen fouten ' + errors.join(' / '), !errors.length);
+ws.close();

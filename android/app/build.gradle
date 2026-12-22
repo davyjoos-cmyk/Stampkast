@@ -1,0 +1,39 @@
+plugins { id "com.android.application" }
+
+def code = (System.getenv("APP_CODE") ?: "1").toInteger()
+def ks = file("stampkast.keystore")
+
+android {
+    namespace "be.stampkast.app"
+    compileSdk 34
+    defaultConfig {
+        applicationId "be.stampkast.app"
+        minSdk 26
+        targetSdk 34
+        versionCode code
+        versionName "1.0." + code
+    }
+    signingConfigs {
+        stampkast {
+            if (ks.exists()) {
+                storeFile ks
+                storePassword System.getenv("STAMP_KS_PASS")
+                keyAlias "stampkast"
+                keyPassword System.getenv("STAMP_KS_PASS")
+            }
+        }
+    }
+    buildFeatures { buildConfig true }
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (ks.exists()) signingConfig signingConfigs.stampkast
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies { implementation "androidx.webkit:webkit:1.11.0" }

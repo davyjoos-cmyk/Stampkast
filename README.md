@@ -1,1 +1,36 @@
 # Stampkast
+
+Drumcomputer, sampler en groovebox. Dezelfde pagina draait in de browser en als Android-app.
+
+## App installeren
+
+1. Open **Releases** en download `stampkast.apk` op je gsm.
+2. Open het bestand en sta installeren uit deze bron toe als Android dat vraagt.
+3. Een nieuwere versie installeer je over de vorige heen. Je beats blijven staan.
+
+De app werkt zonder internet. Bestanden die je bewaart, komen in `Download/Stampkast`.
+
+## Hoe het werkt
+
+| Map | Wat |
+| --- | --- |
+| `web/index.html` | De hele Stampkast-pagina. Dit bestand pas je aan. |
+| `web/app-shim.js` | Koppelt de pagina aan Android: bewaren, delen, terugknop. |
+| `android/` | De app die de pagina toont. |
+| `tools/build_www.py` | Maakt de pagina klaar voor gebruik zonder internet. |
+| `tools/smoke.*` | Test de app in een emulator. |
+
+Bij elke push naar `main` bouwt GitHub Actions de apk, test ze in een emulator en maakt dan een release.
+
+## Sleutel
+
+Elke versie wordt met dezelfde sleutel ondertekend, anders kan ze niet over de vorige geïnstalleerd worden.
+De eerste build maakt die sleutel zelf en bewaart hem bij **Releases** in het concept "Sleutel".
+
+- Publiceer of verwijder dat concept niet. Als concept is het alleen zichtbaar voor de eigenaar.
+- Download beide bestanden een keer als reservekopie.
+- Liever geheimen? Zet `STAMP_KS_B64` (het bestand als base64) en `STAMP_KS_PASS` bij Settings, Secrets and variables, Actions. Die gaan voor.
+
+## Licenties van onderdelen
+
+Lettertypes Figtree en Dela Gothic One (SIL OFL, zie `web/fonts`), MP3-omzetter lamejs (zie `web/lib`).
