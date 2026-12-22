@@ -9,6 +9,14 @@ const run = async e => { const r = await send('Runtime.evaluate', { expression: 
 const sleep = ms => new Promise(r => setTimeout(r, ms)), ok = (n, v) => { console.log((v ? 'ok    ' : 'FOUT  ') + n); if (!v) process.exitCode = 1; };
 const msg = async (re, s = 60) => { let m = ''; for (let i = 0; i < s * 2; i++) { m = await run(`return document.getElementById('msg2').textContent`); if (re.test(m)) return m; await sleep(500); } return 'TE LAAT: ' + m; };
 await send('Runtime.enable');
+if (process.argv[2] === 'update') {
+  await run(`StampUpdater.pretend(0);document.querySelector('#tabs [data-n="5"]').click();document.getElementById('upd-ask').click()`);
+  let t = ''; for (let i = 0; i < 40 && !/is er$/.test(t); i++) { await sleep(500); t = await run(`return document.getElementById('upd-t').textContent`); }
+  ok('nieuwe versie gevonden: ' + t, /is er$/.test(t));
+  await run(`document.getElementById('upd-go').click()`);
+  for (let i = 0; i < 120 && !/Bevestig|lukte/.test(t); i++) { await sleep(500); try { t = await run(`return document.getElementById('upd-t').textContent`); } catch {} }
+  ok('opgehaald: ' + t, /Bevestig/.test(t)); ws.close(); process.exit();
+}
 console.log(await run('return navigator.userAgent'));
 ok('lettertypes uit de app', await run(`await document.fonts.ready;return document.fonts.check('16px Figtree')&&[...document.fonts].some(f=>f.status==='loaded')`));
 await run(`document.getElementById('play').click()`); await sleep(2500);
@@ -19,5 +27,11 @@ ok('deelknop', await run(`return !document.getElementById('share-last').hidden`)
 await run(`document.getElementById('golive').click()`); await sleep(1200);
 ok('speelscherm open', await run(`return !document.getElementById('live').hidden`));
 ok('microfoon', await run(`try{const s=await navigator.mediaDevices.getUserMedia({audio:true});s.getTracks().forEach(t=>t.stop());return true}catch(e){return false}`));
+await run(`document.getElementById('lx').click();document.querySelector('#tabs [data-n="7"]').click();const b=document.getElementById('vbar');b.value='1';b.onchange({target:b});document.getElementById('vrec').click()`);
+let vm = ''; for (let i = 0; i < 40; i++) { await sleep(500); vm = await run(`return document.getElementById('vmsg').textContent`); if (/staat erin|niets te horen|Geen micro/.test(vm)) break; }
+ok('stem opnemen: ' + vm, /staat erin|niets te horen/.test(vm));
+await run(`if(document.getElementById('play').textContent==='Stop')document.getElementById('play').click();document.querySelector('#tabs [data-n="6"]').click();document.getElementById('ksave').click()`);
+ok('kit bewaard', await run(`return document.querySelectorAll('.ki').length===1`));
+await run(`document.getElementById('golive').click()`); await sleep(500);
 ok('geen fouten ' + errors.join(' / '), !errors.length);
 ws.close();

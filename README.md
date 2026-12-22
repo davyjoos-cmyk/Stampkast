@@ -6,16 +6,16 @@ Drumcomputer, sampler en groovebox. Dezelfde pagina draait in de browser en als 
 
 1. Open **Releases** en download `stampkast.apk` op je gsm.
 2. Open het bestand en sta installeren uit deze bron toe als Android dat vraagt.
-3. Een nieuwere versie installeer je over de vorige heen. Je beats blijven staan.
+3. Is er een nieuwe versie, dan meldt de app dat bovenaan. Tik op **Werk bij**. Je beats blijven staan.
 
-De app werkt zonder internet. Bestanden die je bewaart, komen in `Download/Stampkast`.
+De app werkt zonder internet. Alleen de updateknop gebruikt het. Bestanden die je bewaart, komen in `Download/Stampkast`.
 
 ## Hoe het werkt
 
 | Map | Wat |
 | --- | --- |
 | `web/index.html` | De hele Stampkast-pagina. Dit bestand pas je aan. |
-| `web/app-shim.js` | Koppelt de pagina aan Android: bewaren, delen, terugknop. |
+| `web/app-shim.js` | Koppelt de pagina aan Android: bewaren, delen, updates, terugknop. |
 | `android/` | De app die de pagina toont. |
 | `tools/build_www.py` | Maakt de pagina klaar voor gebruik zonder internet. |
 | `tools/smoke.*` | Test de app in een emulator. |

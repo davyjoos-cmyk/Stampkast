@@ -15,6 +15,13 @@ adb exec-out screencap -p > shots/3-na-terug.png
 echo "Bewaarde bestanden:"; adb shell ls -l /sdcard/Download/Stampkast || R=1
 adb shell dumpsys activity activities | grep -m1 -i "ResumedActivity" | tee shots/actief.txt
 grep -q stampkast shots/actief.txt || { echo "FOUT: de terugknop sloot de app in plaats van het speelscherm"; R=1; }
+echo "Updateknop:"
+adb shell appops set be.stampkast.app REQUEST_INSTALL_PACKAGES allow
+node tools/smoke.mjs update || R=1
+sleep 4
+adb exec-out screencap -p > shots/4-update.png
+adb shell dumpsys activity activities | grep -m1 -i "ResumedActivity" | tee shots/actief2.txt
+grep -qi install shots/actief2.txt || { echo "FOUT: het installatiescherm ging niet open"; R=1; }
 adb logcat -d | grep -iE "AndroidRuntime|Stampkast|chromium.*(CONSOLE|ERROR)" | tail -60 > shots/log.txt || true
 cat shots/log.txt
 exit $R

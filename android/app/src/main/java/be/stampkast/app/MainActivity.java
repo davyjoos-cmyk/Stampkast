@@ -80,7 +80,13 @@ public class MainActivity extends Activity {
             }
         });
         web.addJavascriptInterface(new Files(this), "StampAndroid");
+        web.addJavascriptInterface(new Updater(this), "StampUpdater");
         web.loadUrl(START);
+    }
+
+    /** Stuurt een bericht van de updater naar de pagina. */
+    void tellPage(org.json.JSONObject o) {
+        runOnUiThread(() -> web.evaluateJavascript("window.stampUpdate&&stampUpdate(" + o + ")", null));
     }
 
     private void askMic(PermissionRequest r) {
@@ -112,7 +118,8 @@ public class MainActivity extends Activity {
         boolean audio = false;
         for (String t : p.getAcceptTypes()) audio |= t.contains("audio");
         // Projecten zijn json: niet elke bestandsapp herkent dat type, dus dan alles tonen.
-        Intent i = new Intent(Intent.ACTION_GET_CONTENT).addCategory(Intent.CATEGORY_OPENABLE).setType(audio ? "audio/*" : "*/*");
+        Intent i = new Intent(Intent.ACTION_GET_CONTENT).addCategory(Intent.CATEGORY_OPENABLE).setType(audio ? "audio/*" : "*/*")
+                .putExtra(Intent.EXTRA_ALLOW_MULTIPLE, p.getMode() == WebChromeClient.FileChooserParams.MODE_OPEN_MULTIPLE);
         try {
             startActivityForResult(i, ASK_FILE);
             return true;
@@ -126,8 +133,16 @@ public class MainActivity extends Activity {
     protected void onActivityResult(int code, int result, Intent data) {
         super.onActivityResult(code, result, data);
         if (code != ASK_FILE || fileResult == null) return;
-        Uri u = result == RESULT_OK && data != null ? data.getData() : null;
-        fileResult.onReceiveValue(u == null ? null : new Uri[]{u});
+        Uri[] picked = null;
+        if (result == RESULT_OK && data != null) {
+            if (data.getClipData() != null) {
+                picked = new Uri[data.getClipData().getItemCount()];
+                for (int k = 0; k < picked.length; k++) picked[k] = data.getClipData().getItemAt(k).getUri();
+            } else if (data.getData() != null) {
+                picked = new Uri[]{data.getData()};
+            }
+        }
+        fileResult.onReceiveValue(picked);
         fileResult = null;
     }
 
