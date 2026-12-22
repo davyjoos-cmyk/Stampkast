@@ -21,14 +21,13 @@
   window.claude = { use: async n => n === 'downloads' ? { save } : null };
 
   window.stampBack = () => {                                // true: de pagina heeft de terugknop afgehandeld
-    const l = document.getElementById('live');
-    if (l && !l.hidden) { document.getElementById('lx').click(); return true; }
+    for (const [box, close] of [['show', 'shx'], ['live', 'lx']]) if (document.getElementById(box)?.hidden === false) { document.getElementById(close).click(); return true; }
     return false;
   };
   addEventListener('DOMContentLoaded', () => {
-    const l = document.getElementById('live');
-    new MutationObserver(() => A.immersive(!l.hidden)).observe(l, { attributes: true, attributeFilter: ['hidden'] });
-    if (!l.hidden) A.immersive(true);
+    const full = ['live', 'show'].map(i => document.getElementById(i)), look = () => A.immersive(full.some(e => !e.hidden));
+    for (const e of full) new MutationObserver(look).observe(e, { attributes: true, attributeFilter: ['hidden'] });
+    look();
     const m = document.getElementById('msg2'), b = document.createElement('button');
     b.id = 'share-last'; b.hidden = true; b.textContent = 'Deel laatste bestand'; b.onclick = () => A.share();
     m.after(b);
@@ -56,6 +55,38 @@
     go.onclick = () => { go.hidden = true; txt.textContent = 'Ophalen'; U.install(); };
     let t = 0; try { t = +localStorage.getItem('stampkast-update') || 0; } catch {}
     if (Date.now() - t > 6 * 3600e3 && navigator.onLine) setTimeout(() => look(false), 3000);
+  });
+  // Reservekopie: een keer per dag alles naar een map die je zelf kiest. De laatste vijf blijven staan.
+  const B = window.StampBackup;
+  if (B) addEventListener('DOMContentLoaded', () => {
+    const el = (t, p) => Object.assign(document.createElement(t), p), say = el('p', { id: 'bk-t' }), row = el('div', { className: 'row' });
+    const on = el('button', { id: 'bk-on' }), now = el('button', { id: 'bk-now', textContent: 'Nu bewaren' }), off = el('button', { textContent: 'Zet uit' });
+    say.setAttribute('role', 'status'); row.append(on, now, off);
+    document.getElementById('p5').append(el('h2', { textContent: 'Automatische reservekopie' }), say, row);
+    const show = m => {
+      const f = B.folder(), t = +B.last(); on.textContent = f ? 'Andere map' : 'Kies een map'; now.hidden = off.hidden = !f;
+      say.textContent = m || (f ? `Elke dag naar de map ${f}. ${t ? 'Laatste: ' + new Date(t).toLocaleString('nl-BE', { dateStyle: 'medium', timeStyle: 'short' }) + '.' : ''} Terugzetten doe je met Open.` : 'Staat uit. Kies een map, dan bewaart de app elke dag al je beats en samples.');
+    };
+    let busy = false;
+    const run = async () => {
+      if (busy || !B.folder()) return; busy = true; show('Reservekopie maken');
+      let ok = false;
+      try {
+        const s = await window.stampBackup();
+        if (B.begin()) {
+          ok = true;
+          for (let i = 0; ok && i < s.length; i += 524288) { ok = B.chunk(s.slice(i, i + 524288)); await new Promise(r => setTimeout(r)); }
+          if (ok) ok = B.finish(); else B.abort();
+        }
+      } catch (e) { console.error('reservekopie', e); B.abort(); ok = false; }
+      busy = false; show(ok ? '' : 'De reservekopie lukte niet. Kies de map opnieuw.');
+    };
+    window.stampFolder = ({ ok }) => { show(); if (ok) run(); };
+    on.onclick = () => B.pick(); now.onclick = run; off.onclick = () => { B.off(); show(); };
+    show();
+    // Niet tijdens het spelen: dan wachten we tot het stil is.
+    const due = () => { if (!B.folder() || Date.now() - B.last() < 20 * 3600e3) return; if (document.hidden || document.getElementById('play').getAttribute('aria-pressed') === 'true') setTimeout(due, 60000); else run(); };
+    setTimeout(due, 12000); setInterval(due, 6 * 3600e3);
   });
   document.addEventListener('visibilitychange', () => {     // muziek stopt als je de app verlaat
     const p = document.getElementById('play');

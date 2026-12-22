@@ -9,6 +9,11 @@ const run = async e => { const r = await send('Runtime.evaluate', { expression: 
 const sleep = ms => new Promise(r => setTimeout(r, ms)), ok = (n, v) => { console.log((v ? 'ok    ' : 'FOUT  ') + n); if (!v) process.exitCode = 1; };
 const msg = async (re, s = 60) => { let m = ''; for (let i = 0; i < s * 2; i++) { m = await run(`return document.getElementById('msg2').textContent`); if (re.test(m)) return m; await sleep(500); } return 'TE LAAT: ' + m; };
 await send('Runtime.enable');
+if (process.argv[2] === 'map') { await run(`document.querySelector('#tabs [data-n="5"]').click();document.getElementById('bk-on').click()`); ws.close(); process.exit(); }
+if (process.argv[2] === 'reserve') {
+  let t = ''; for (let i = 0; i < 40 && !/Laatste|lukte niet/.test(t); i++) { await sleep(500); t = await run(`return document.getElementById('bk-t').textContent`); }
+  ok('reservekopie: ' + t, /Laatste/.test(t)); ws.close(); process.exit();
+}
 if (process.argv[2] === 'update') {
   await run(`StampUpdater.pretend(0);document.querySelector('#tabs [data-n="5"]').click();document.getElementById('upd-ask').click()`);
   let t = ''; for (let i = 0; i < 40 && !/is er$/.test(t); i++) { await sleep(500); t = await run(`return document.getElementById('upd-t').textContent`); }
@@ -31,6 +36,13 @@ await run(`document.getElementById('lx').click();document.querySelector('#tabs [
 let vm = ''; for (let i = 0; i < 40; i++) { await sleep(500); vm = await run(`return document.getElementById('vmsg').textContent`); if (/staat erin|niets te horen|Geen micro/.test(vm)) break; }
 ok('stem opnemen: ' + vm, /staat erin|niets te horen/.test(vm));
 await run(`if(document.getElementById('play').textContent==='Stop')document.getElementById('play').click();document.querySelector('#tabs [data-n="6"]').click();document.getElementById('ksave').click()`);
+await run(`document.querySelector('#tabs [data-n="2"]').click();document.getElementById('wtx').value='boem ts TAK ts';document.getElementById('wgo').click()`); await sleep(400);
+ok('ritme in woorden: ' + await run(`return document.getElementById('wms').textContent`), await run(`return /1 x kick, 1 x snare, 2 x hat/.test(document.getElementById('wms').textContent)`));
+await run(`document.querySelector('#views [data-v="2"]').click();document.getElementById('ctr').click()`); await sleep(400);
+ok('tegenmelodie', await run(`return document.getElementById('sn').textContent==='Tegenmelodie'&&document.querySelectorAll('#roll .o').length>0`));
+await run(`document.querySelector('#views [data-v="0"]').click();document.getElementById('play').click();document.querySelector('#tabs [data-n="1"]').click();document.getElementById('shb').click()`); await sleep(1500);
+ok('lichtshow', await run(`return !document.getElementById('show').hidden`));
+await run(`document.getElementById('shx').click();document.getElementById('play').click();document.querySelector('#tabs [data-n="6"]').click()`);
 ok('kit bewaard', await run(`return document.querySelectorAll('.ki').length===1`));
 await run(`document.getElementById('golive').click()`); await sleep(500);
 ok('geen fouten ' + errors.join(' / '), !errors.length);

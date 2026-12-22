@@ -26,8 +26,10 @@ public class MainActivity extends Activity {
     private static final String HOST = "appassets.androidplatform.net";
     private static final String START = "https://" + HOST + "/assets/www/index.html";
     private static final int ASK_FILE = 1, ASK_MIC = 2;
+    static final int ASK_FOLDER = 4;
 
     private WebView web;
+    private Backup backup;
     private ValueCallback<Uri[]> fileResult;
     private PermissionRequest micRequest;
 
@@ -81,12 +83,14 @@ public class MainActivity extends Activity {
         });
         web.addJavascriptInterface(new Files(this), "StampAndroid");
         web.addJavascriptInterface(new Updater(this), "StampUpdater");
+        backup = new Backup(this);
+        web.addJavascriptInterface(backup, "StampBackup");
         web.loadUrl(START);
     }
 
-    /** Stuurt een bericht van de updater naar de pagina. */
-    void tellPage(org.json.JSONObject o) {
-        runOnUiThread(() -> web.evaluateJavascript("window.stampUpdate&&stampUpdate(" + o + ")", null));
+    /** Roept een functie in de pagina aan. */
+    void tellPage(String function, org.json.JSONObject o) {
+        runOnUiThread(() -> web.evaluateJavascript("window." + function + "&&" + function + "(" + o + ")", null));
     }
 
     private void askMic(PermissionRequest r) {
@@ -132,6 +136,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onActivityResult(int code, int result, Intent data) {
         super.onActivityResult(code, result, data);
+        if (code == ASK_FOLDER) backup.picked(result == RESULT_OK && data != null ? data.getData() : null);
         if (code != ASK_FILE || fileResult == null) return;
         Uri[] picked = null;
         if (result == RESULT_OK && data != null) {

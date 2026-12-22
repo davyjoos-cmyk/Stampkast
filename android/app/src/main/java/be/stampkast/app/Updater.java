@@ -35,7 +35,7 @@ class Updater {
 
     private void tell(String state, Object value) {
         try {
-            app.tellPage(new JSONObject().put("s", state).put("v", value));
+            app.tellPage("stampUpdate", new JSONObject().put("s", state).put("v", value));
         } catch (JSONException ignored) {
         }
     }

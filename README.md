@@ -10,12 +10,15 @@ Drumcomputer, sampler en groovebox. Dezelfde pagina draait in de browser en als 
 
 De app werkt zonder internet. Alleen de updateknop gebruikt het. Bestanden die je bewaart, komen in `Download/Stampkast`.
 
+Bij **Bewaren** kun je een automatische reservekopie aanzetten. De app bewaart dan elke dag alles in een map die je zelf kiest en houdt de laatste vijf kopieën.
+
 ## Hoe het werkt
 
 | Map | Wat |
 | --- | --- |
 | `web/index.html` | De hele Stampkast-pagina. Dit bestand pas je aan. |
 | `web/app-shim.js` | Koppelt de pagina aan Android: bewaren, delen, updates, terugknop. |
+| `docs/TODO.md` | Wat klaar is en wat nog moet. |
 | `android/` | De app die de pagina toont. |
 | `tools/build_www.py` | Maakt de pagina klaar voor gebruik zonder internet. |
 | `tools/smoke.*` | Test de app in een emulator. |

@@ -15,6 +15,25 @@ adb exec-out screencap -p > shots/3-na-terug.png
 echo "Bewaarde bestanden:"; adb shell ls -l /sdcard/Download/Stampkast || R=1
 adb shell dumpsys activity activities | grep -m1 -i "ResumedActivity" | tee shots/actief.txt
 grep -q stampkast shots/actief.txt || { echo "FOUT: de terugknop sloot de app in plaats van het speelscherm"; R=1; }
+echo "Reservekopie:"
+tap() { # tikt op een knop van Android met deze tekst
+  for _ in 1 2 3 4 5 6 7 8; do
+    adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
+    P=$(adb shell cat /sdcard/ui.xml | python3 -c "
+import re,sys
+for n in re.findall(r'<node[^>]*>', sys.stdin.read()):
+    t = re.search(r' text=\"([^\"]*)\"', n); b = re.search(r'bounds=\"\[(\d+),(\d+)\]\[(\d+),(\d+)\]', n)
+    if t and b and t[1].lower() == '$1'.lower():
+        x1, y1, x2, y2 = map(int, b.groups()); print((x1 + x2) // 2, (y1 + y2) // 2); break")
+    if [ -n "$P" ]; then adb shell input tap $P; return 0; fi
+    sleep 1
+  done
+  echo "FOUT: knop '$1' niet gevonden"; return 1
+}
+node tools/smoke.mjs map; sleep 4
+adb exec-out screencap -p > shots/5-map.png
+if tap "use this folder" && sleep 2 && tap "allow"; then sleep 3; node tools/smoke.mjs reserve || R=1; else R=1; fi
+adb shell "ls -l /sdcard/Download/Stampkast | grep reserve" || { echo "FOUT: geen reservekopie in de map"; R=1; }
 echo "Updateknop:"
 adb shell appops set be.stampkast.app REQUEST_INSTALL_PACKAGES allow
 node tools/smoke.mjs update || R=1
