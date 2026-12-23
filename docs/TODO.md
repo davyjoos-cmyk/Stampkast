@@ -29,6 +29,10 @@ De nummers komen uit de lijst met voorstellen van 22 december 2026.
 
 - [x] **74. Automatische reservekopie** in een map. Alleen in de apk.
 
+## Extra
+
+- [x] **Stem uit tekst**, met gevoel: roepen, fluisteren, blij, droevig, boos, bang en spook.
+
 ## Nog na te kijken op een echte gsm
 
 - [ ] Beatbox naar beat met een echte stem.
@@ -36,3 +40,4 @@ De nummers komen uit de lijst met voorstellen van 22 december 2026.
 - [ ] Een volledige update via de updateknop.
 - [ ] Zang en muziek scheiden met een echt nummer.
 - [ ] Ruis weghalen uit een echte opname.
+- [ ] Stem uit tekst met de Nederlandse stemmen van het toestel.

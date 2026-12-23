@@ -12,6 +12,8 @@ De app werkt zonder internet. Alleen de updateknop gebruikt het. Bestanden die j
 
 Bij **Bewaren** kun je een automatische reservekopie aanzetten. De app bewaart dan elke dag alles in een map die je zelf kiest en houdt de laatste vijf kopieën.
 
+De stem uit tekst komt van de spraakmotor van Android. De webversie op claude.ai gebruikt een eigen robotstem (meSpeak, GPL), die niet in deze repository of in de apk zit.
+
 ## Hoe het werkt
 
 | Map | Wat |

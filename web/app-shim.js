@@ -20,6 +20,19 @@
   });
   window.claude = { use: async n => n === 'downloads' ? { save } : null };
 
+  // Stem uit tekst: Android spreekt de zin in een bestand, de pagina maakt er een sample van.
+  const T = window.StampSpeaker;
+  if (T) {
+    const open = new Map(); let n = 0;
+    const ask = (f, s) => new Promise((ok, no) => { const id = String(++n), to = setTimeout(() => { open.delete(id); no(new Error('te laat')); }, s * 1000); open.set(id, m => { clearTimeout(to); m.ok ? ok([id, m.v]) : no(new Error('stem')); }); f(id); });
+    window.stampSpoken = m => { const f = open.get(m.id); open.delete(m.id); f?.(m); };
+    window.stampSpeech = {
+      voices: async () => (await ask(id => T.voices(id), 15))[1],
+      say: async ({ text, voice, rate, pitch }) => { const [id] = await ask(i => T.say(i, text, voice, rate, pitch), 40), b = atob(T.take(id)), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u.buffer; },
+      install: () => T.install(),
+    };
+  }
+
   window.stampBack = () => {                                // true: de pagina heeft de terugknop afgehandeld
     for (const [box, close] of [['show', 'shx'], ['live', 'lx']]) if (document.getElementById(box)?.hidden === false) { document.getElementById(close).click(); return true; }
     return false;

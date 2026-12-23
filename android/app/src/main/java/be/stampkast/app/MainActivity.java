@@ -30,6 +30,7 @@ public class MainActivity extends Activity {
 
     private WebView web;
     private Backup backup;
+    private Speech speech;
     private ValueCallback<Uri[]> fileResult;
     private PermissionRequest micRequest;
 
@@ -85,6 +86,8 @@ public class MainActivity extends Activity {
         web.addJavascriptInterface(new Updater(this), "StampUpdater");
         backup = new Backup(this);
         web.addJavascriptInterface(backup, "StampBackup");
+        speech = new Speech(this);
+        web.addJavascriptInterface(speech, "StampSpeaker");
         web.loadUrl(START);
     }
 
@@ -176,6 +179,7 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        speech.close();
         web.destroy();
         super.onDestroy();
     }

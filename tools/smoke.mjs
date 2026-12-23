@@ -43,6 +43,15 @@ ok('tegenmelodie', await run(`return document.getElementById('sn').textContent==
 await run(`document.querySelector('#views [data-v="0"]').click();document.getElementById('play').click();document.querySelector('#tabs [data-n="1"]').click();document.getElementById('shb').click()`); await sleep(1500);
 ok('lichtshow', await run(`return !document.getElementById('show').hidden`));
 await run(`document.getElementById('shx').click();document.getElementById('play').click();document.querySelector('#tabs [data-n="6"]').click()`);
+await run(`document.querySelector('#views [data-v="0"]').click();document.querySelector('#tabs [data-n="0"]').click();document.getElementById('tbt').click()`);
+let tm = ''; for (let i = 0; i < 40; i++) { await sleep(500); tm = await run(`return document.getElementById('tms').textContent+'|'+document.querySelectorAll('#tvo option').length+'|'+document.getElementById('tvo').innerText.slice(0,90)`); if (!/zoeken/.test(tm) && !/\|0\|/.test(tm)) break; }
+console.log('stemmen: ' + tm.replace(/\n/g, ', '));
+if (/geen stemmen/.test(tm)) console.log('LET OP  deze emulator heeft geen stemmen, spreken is niet getest');
+else {
+  await run(`document.getElementById('ttx').value='Hello, here comes the bass';document.getElementById('tem').value='1';document.getElementById('tgo').click()`);
+  for (let i = 0; i < 90; i++) { await sleep(500); tm = await run(`return document.getElementById('tms').textContent`); if (/staat op pad|lukte/.test(tm)) break; }
+  ok('stem uit tekst: ' + tm + ' ' + await run(`return document.getElementById('sn').textContent+', '+document.getElementById('ttt').value+' s'`), /staat op pad/.test(tm));
+}
 ok('kit bewaard', await run(`return document.querySelectorAll('.ki').length===1`));
 await run(`document.getElementById('golive').click()`); await sleep(500);
 ok('geen fouten ' + errors.join(' / '), !errors.length);
