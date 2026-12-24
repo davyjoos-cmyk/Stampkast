@@ -53,6 +53,15 @@ else {
   ok('stem uit tekst: ' + tm + ' ' + await run(`return document.getElementById('sn').textContent+', '+document.getElementById('ttt').value+' s'`), /staat op pad/.test(tm));
 }
 ok('kit bewaard', await run(`return document.querySelectorAll('.ki').length===1`));
+if (!/geen stemmen/.test(tm)) {
+  await run(`document.querySelector('#tabs [data-n="6"]').click();document.getElementById('bko').click()`); await sleep(800);
+  await run(`const t=document.getElementById('bth');t.value='2';t.onchange();document.getElementById('bgo').click()`);
+  let bm = ''; for (let i = 0; i < 240; i++) { await sleep(500); bm = await run(`return document.getElementById('bgo').textContent==='Stop'?'':document.getElementById('bkm').textContent`); if (bm) break; }
+  ok('soundbank: ' + bm, /klaar met 8 kreten/.test(bm));
+  await run(`document.getElementById('bk2').click()`); await sleep(1000);
+  ok('kreten op pads 9 tot 16', await run(`return !document.getElementById('live').hidden&&/Feel the bass/.test(document.getElementById('big').textContent)&&/Kick|Snare/.test(document.getElementById('big').textContent)`));
+  await run(`document.getElementById('lx').click()`); await sleep(300);
+}
 await run(`document.getElementById('golive').click()`); await sleep(500);
 ok('geen fouten ' + errors.join(' / '), !errors.length);
 ws.close();
