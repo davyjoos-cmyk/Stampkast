@@ -42,6 +42,22 @@ De nummers komen uit de lijst met voorstellen van 22 december 2026.
 - [x] **Meer pads op het speelscherm**: 8, 16, 24 of 32, per blok van 8 een eigen kit.
 - [x] **Stem uit tekst**, met gevoel: roepen, fluisteren, blij, droevig, boos, bang en spook.
 
+## Nog te bouwen
+
+De nummers 81 tot 140 komen uit de lijst van 24 december 2026.
+
+- [ ] **81. Klankjacht**: opdrachten zoals "zoek iets dat ploft". Na 8 opnames heb je een kit.
+- [ ] **82. Hele kit uit één geluid**, zoals een lepel.
+- [ ] **85. Je naam wordt een melodie.**
+- [ ] **89. Dierenorkest**: koe, kat en eend zingen je melodie.
+- [ ] **94. Stemvervormer** voor je eigen stem.
+- [ ] **96. Achterstevoren-spel**: praat omgekeerd en draai het om.
+- [ ] **99. Rijmhulp** voor je teksten.
+- [ ] **101. Koor van jezelf**, met één opname.
+- [ ] **102. Verzin een hoorspel** met één tik.
+- [ ] **109. Dirigent**: je gebaren sturen tempo en volume. Alleen in de apk.
+- [ ] **131. Tijdmachine**: grammofoon, oude radio, cassette of spelcomputer.
+
 ## Nog na te kijken op een echte gsm
 
 - [ ] Beatbox naar beat met een echte stem.
