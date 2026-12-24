@@ -31,7 +31,8 @@ De nummers komen uit de lijst met voorstellen van 22 december 2026.
 
 ## Extra
 
-- [x] **Soundbank**: 20 thema's met geluiden, kreten of allebei, zoals klassiekers, hoorspel, boerderij en quiz.
+- [x] **Piep over een woord**: zet een woord tussen *sterretjes*, of gebruik Piep over stuk op een eigen opname.
+- [x] **Soundbank**: 23 thema's met geluiden, kreten of allebei, zoals klassiekers, hoorspel, boerderij en quiz.
 - [x] **Meer pads op het speelscherm**: 8, 16, 24 of 32, per blok van 8 een eigen kit.
 - [x] **Stem uit tekst**, met gevoel: roepen, fluisteren, blij, droevig, boos, bang en spook.
 

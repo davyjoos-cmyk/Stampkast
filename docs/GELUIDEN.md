@@ -58,3 +58,7 @@ Ingekort uit de fragmenten van ESC-50, per fragment door de maker als CC0 vrijge
 ## Instrumenten
 
 Gemaakt met losse noten en slagen uit [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE) van Versilian Studios (CC0): Tromgeroffel, Slechte grap, Katsing, Jammer, Tadaa, Spanning, Toverstaf, Wiebel, Aambeeld, Zweepslag, Bubbels, Deur dicht, Paard galop, Paard stapt, Fanfare, Sleebellen, Kettingen.
+
+## Stemmen uit de speelhal
+
+Uit [Voiceover Pack](https://kenney.nl/assets/voiceover-pack) en [Voiceover Pack: Fighter](https://kenney.nl/assets/voiceover-pack-fighter) van Kenney (CC0): Loser, You lose en Wrong, en vier kreten waarin wij het laatste woord hebben weggepiept.

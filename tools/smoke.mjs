@@ -65,9 +65,9 @@ await run(`document.getElementById('bk2').click()`); await sleep(1000);
 ok('geluiden op pads 9 tot 16', await run(`const t=document.getElementById('big').textContent;return !document.getElementById('live').hidden&&/Katsing/.test(t)&&/Kick|Snare/.test(t)`));
 await run(`document.getElementById('lx').click()`); await sleep(300);
 if (!/geen stemmen/.test(tm)) {
-  bm = await bank('Techno'); ok('soundbank met stem: ' + bm, /klaar met 8 klanken/.test(bm));
+  bm = await bank('Censored'); ok('soundbank met stem: ' + bm, /klaar met 8 klanken/.test(bm));
   await run(`document.getElementById('bk4').click()`); await sleep(1000);
-  ok('32 pads', await run(`const b=document.getElementById('big');return /Feel the bass/.test(b.textContent)&&[...b.children].filter(x=>x.offsetParent).length===32`));
+  ok('32 pads', await run(`const b=document.getElementById('big');return /You stupid/.test(b.textContent)&&[...b.children].filter(x=>x.offsetParent).length===32`));
   await run(`document.getElementById('lx').click()`); await sleep(300);
 }
 await run(`document.getElementById('golive').click()`); await sleep(500);
