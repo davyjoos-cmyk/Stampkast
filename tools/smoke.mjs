@@ -70,6 +70,20 @@ if (!/geen stemmen/.test(tm)) {
   ok('32 pads', await run(`const b=document.getElementById('big');return /You stupid/.test(b.textContent)&&[...b.children].filter(x=>x.offsetParent).length===32`));
   await run(`document.getElementById('lx').click()`); await sleep(300);
 }
+await run(`document.getElementById('gohub').click()`); await sleep(2500);
+await run(`const w=document.getElementById('cdw');w.value='proef';w.onchange();document.getElementById('cdg').click()`);
+let cd = ''; for (let i = 0; i < 160; i++) { await sleep(500); cd = await run(`return document.getElementById('cdr').hidden?'':document.getElementById('cdn').textContent`); if (/nieuwjaar/.test(cd)) break; }
+ok('aftellen tot nul: ' + cd + ' (' + await run(`return document.getElementById('cds').textContent||'met stem'`) + ')', /nieuwjaar/.test(cd));
+ok('terugknop sluit het aftellen', await run(`stampBack();return document.getElementById('cdr').hidden&&!document.getElementById('hub').hidden`));
+await run(`document.querySelector('#hta [data-n="2"]').click();document.getElementById('hmk').click()`);
+let hm = ''; for (let i = 0; i < 300; i++) { await sleep(500); hm = await run(`return document.getElementById('hms').textContent`); if (/^Klaar|lukte|ken ik/.test(hm)) break; }
+ok('hoorspel: ' + hm, /^Klaar/.test(hm));
+await run(`document.getElementById('hmp').click()`);
+for (let i = 0; i < 120; i++) { await sleep(500); hm = await run(`return document.getElementById('hms').textContent`); if (/mp3$|niet/.test(hm)) break; }
+ok('hoorspel bewaard: ' + hm, /^Klaar: .*mp3$/.test(hm));
+ok('terugknop sluit het scherm', await run(`stampBack();return document.getElementById('hub').hidden`));
 await run(`document.getElementById('golive').click()`); await sleep(500);
+await run(`const m=document.getElementById('mvs');m.value='Katsing';m.onchange({target:m});const k=document.getElementById('mvk');k.value='1';k.onchange({target:k})`); await sleep(2200);
+ok('bewegingssensor: ' + await run(`return document.getElementById('mvm').textContent||'werkt'`), await run(`return document.getElementById('mvm').textContent===''`));
 ok('geen fouten ' + errors.join(' / '), !errors.length);
 ws.close();

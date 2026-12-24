@@ -34,11 +34,11 @@
   }
 
   window.stampBack = () => {                                // true: de pagina heeft de terugknop afgehandeld
-    for (const [box, close] of [['show', 'shx'], ['live', 'lx']]) if (document.getElementById(box)?.hidden === false) { document.getElementById(close).click(); return true; }
+    for (const [box, close] of [['show', 'shx'], ['cdr', 'cdo'], ['hub', 'hux'], ['live', 'lx']]) if (document.getElementById(box)?.hidden === false) { document.getElementById(close).click(); return true; }
     return false;
   };
   addEventListener('DOMContentLoaded', () => {
-    const full = ['live', 'show'].map(i => document.getElementById(i)), look = () => A.immersive(full.some(e => !e.hidden));
+    const full = ['live', 'show', 'cdr'].map(i => document.getElementById(i)), look = () => A.immersive(full.some(e => !e.hidden));
     for (const e of full) new MutationObserver(look).observe(e, { attributes: true, attributeFilter: ['hidden'] });
     look();
     const m = document.getElementById('msg2'), b = document.createElement('button');

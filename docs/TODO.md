@@ -31,6 +31,12 @@ De nummers komen uit de lijst met voorstellen van 22 december 2026.
 
 ## Extra
 
+- [x] **Aftellen** naar oudjaar of een eigen uur, met stem, tromgeroffel en vuurwerk.
+- [x] **Feestpaneel** met muziek die vanzelf zakt, 12 knoppen, een grappenknop en Stop alles.
+- [x] **Hoorspel** maken uit een script, met personages, een tijdlijn en mp3.
+- [x] **Spelletjes**: ritmespel en raad het geluid.
+- [x] **Remix op de beat** van elke klank.
+- [x] **Schudden en kantelen** op het speelscherm.
 - [x] **Piep over een woord**: zet een woord tussen *sterretjes*, of gebruik Piep over stuk op een eigen opname.
 - [x] **Soundbank**: 23 thema's met geluiden, kreten of allebei, zoals klassiekers, hoorspel, boerderij en quiz.
 - [x] **Meer pads op het speelscherm**: 8, 16, 24 of 32, per blok van 8 een eigen kit.
@@ -43,4 +49,6 @@ De nummers komen uit de lijst met voorstellen van 22 december 2026.
 - [ ] Een volledige update via de updateknop.
 - [ ] Zang en muziek scheiden met een echt nummer.
 - [ ] Ruis weghalen uit een echte opname.
+- [ ] Aftellen met de stem en het volume van je gsm.
+- [ ] Schudden en kantelen.
 - [ ] Stem uit tekst met de Nederlandse stemmen van het toestel.
