@@ -31,8 +31,8 @@ De nummers komen uit de lijst met voorstellen van 22 december 2026.
 
 ## Extra
 
-- [x] **Soundbank met stemmen**: kies een thema en de app spreekt 8 kreten in. Ze kunnen op pads 1 tot 8 of 9 tot 16.
-- [x] **Eigen kits op pads 9 tot 16** van het speelscherm.
+- [x] **Soundbank**: 20 thema's met geluiden, kreten of allebei, zoals klassiekers, hoorspel, boerderij en quiz.
+- [x] **Meer pads op het speelscherm**: 8, 16, 24 of 32, per blok van 8 een eigen kit.
 - [x] **Stem uit tekst**, met gevoel: roepen, fluisteren, blij, droevig, boos, bang en spook.
 
 ## Nog na te kijken op een echte gsm

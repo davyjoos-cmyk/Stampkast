@@ -53,13 +53,21 @@ else {
   ok('stem uit tekst: ' + tm + ' ' + await run(`return document.getElementById('sn').textContent+', '+document.getElementById('ttt').value+' s'`), /staat op pad/.test(tm));
 }
 ok('kit bewaard', await run(`return document.querySelectorAll('.ki').length===1`));
+await run(`document.querySelector('#tabs [data-n="6"]').click();document.getElementById('bko').click()`); await sleep(2500);
+ok('geluiden geladen', await run(`return !!window.ECHT&&document.querySelectorAll('#bg-0 option').length>80`));
+const bank = async (theme) => {
+  await run(`const t=document.getElementById('bth');t.value=[...t.options].find(o=>o.text==='${theme}').value;t.onchange();document.getElementById('bkm').textContent='';document.getElementById('bgo').click()`);
+  for (let i = 0; i < 240; i++) { await sleep(500); const m = await run(`return document.getElementById('bgo').textContent==='Stop'?'':document.getElementById('bkm').textContent`); if (m) return m; }
+  return 'te traag';
+};
+let bm = await bank('Klassiekers'); ok('soundbank: ' + bm, /klaar met 8 klanken/.test(bm));
+await run(`document.getElementById('bk2').click()`); await sleep(1000);
+ok('geluiden op pads 9 tot 16', await run(`const t=document.getElementById('big').textContent;return !document.getElementById('live').hidden&&/Katsing/.test(t)&&/Kick|Snare/.test(t)`));
+await run(`document.getElementById('lx').click()`); await sleep(300);
 if (!/geen stemmen/.test(tm)) {
-  await run(`document.querySelector('#tabs [data-n="6"]').click();document.getElementById('bko').click()`); await sleep(800);
-  await run(`const t=document.getElementById('bth');t.value='2';t.onchange();document.getElementById('bgo').click()`);
-  let bm = ''; for (let i = 0; i < 240; i++) { await sleep(500); bm = await run(`return document.getElementById('bgo').textContent==='Stop'?'':document.getElementById('bkm').textContent`); if (bm) break; }
-  ok('soundbank: ' + bm, /klaar met 8 kreten/.test(bm));
-  await run(`document.getElementById('bk2').click()`); await sleep(1000);
-  ok('kreten op pads 9 tot 16', await run(`return !document.getElementById('live').hidden&&/Feel the bass/.test(document.getElementById('big').textContent)&&/Kick|Snare/.test(document.getElementById('big').textContent)`));
+  bm = await bank('Techno'); ok('soundbank met stem: ' + bm, /klaar met 8 klanken/.test(bm));
+  await run(`document.getElementById('bk4').click()`); await sleep(1000);
+  ok('32 pads', await run(`const b=document.getElementById('big');return /Feel the bass/.test(b.textContent)&&[...b.children].filter(x=>x.offsetParent).length===32`));
   await run(`document.getElementById('lx').click()`); await sleep(300);
 }
 await run(`document.getElementById('golive').click()`); await sleep(500);

@@ -19,6 +19,7 @@ De stem uit tekst komt van de spraakmotor van Android. De webversie op claude.ai
 | Map | Wat |
 | --- | --- |
 | `web/index.html` | De hele Stampkast-pagina. Dit bestand pas je aan. |
+| `web/geluiden.js` | Echte opnames voor de soundbanks, allemaal vrij van rechten. Zie `docs/GELUIDEN.md`. |
 | `web/app-shim.js` | Koppelt de pagina aan Android: bewaren, delen, updates, terugknop. |
 | `docs/TODO.md` | Wat klaar is en wat nog moet. |
 | `android/` | De app die de pagina toont. |
