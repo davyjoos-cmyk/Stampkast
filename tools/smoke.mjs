@@ -81,6 +81,16 @@ ok('hoorspel: ' + hm, /^Klaar/.test(hm));
 await run(`document.getElementById('hmp').click()`);
 for (let i = 0; i < 120; i++) { await sleep(500); hm = await run(`return document.getElementById('hms').textContent`); if (/mp3$|niet/.test(hm)) break; }
 ok('hoorspel bewaard: ' + hm, /^Klaar: .*mp3$/.test(hm));
+await run(`document.querySelector('#hta [data-n="4"]').click();
+  const R=44100,n=R*24,b=new DataView(new ArrayBuffer(44+n*2)),w=(o,s)=>[...s].forEach((c,i)=>b.setUint8(o+i,c.charCodeAt(0)));w(0,'RIFF');b.setUint32(4,36+n*2,true);w(8,'WAVEfmt ');b.setUint32(16,16,true);b.setUint16(20,1,true);b.setUint16(22,1,true);b.setUint32(24,R,true);b.setUint32(28,R*2,true);b.setUint16(32,2,true);b.setUint16(34,16,true);w(36,'data');b.setUint32(40,n*2,true);
+  for(let i=0;i<n;i++){const t=i%(R/2);b.setInt16(44+i*2,20000*Math.sin(t*.012)*Math.exp(-t/2500),true)}
+  const d=new DataTransfer();for(const x of['Drums','Bass'])d.items.add(new File([b.buffer],'Lied ('+x+').wav',{type:'audio/wav'}));const f=document.getElementById('dji');f.files=d.files;f.onchange({target:f})`);
+let dj = ''; for (let i = 0; i < 120; i++) { await sleep(500); dj = await run(`return document.getElementById('djm').textContent`); if (/geladen|lukte|kan ik/.test(dj)) break; }
+ok('dj: ' + dj, /2 sporen geladen, 1[12][09]\.\d bpm/.test(dj));
+await run(`document.getElementById('djg').click()`); await sleep(1500);
+ok('dj speelt: ' + await run(`return document.getElementById('djt').textContent`), await run(`return document.getElementById('djg').textContent==='Stop'&&/0:0[1-3]/.test(document.getElementById('djt').textContent)`));
+await run(`document.getElementById('djg').click();document.querySelector('#hta [data-n="5"]').click();document.getElementById('rjt').value='Ik ga lopen';document.getElementById('rjz').click()`); await sleep(3000);
+ok('rijmhulp', await run(`return /kopen/.test(document.getElementById('rjl').textContent)`));
 ok('terugknop sluit het scherm', await run(`stampBack();return document.getElementById('hub').hidden`));
 await run(`document.getElementById('golive').click()`); await sleep(500);
 await run(`const m=document.getElementById('mvs');m.value='Katsing';m.onchange({target:m});const k=document.getElementById('mvk');k.value='1';k.onchange({target:k})`); await sleep(2200);

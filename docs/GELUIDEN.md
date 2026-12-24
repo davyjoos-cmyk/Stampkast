@@ -59,6 +59,10 @@ Ingekort uit de fragmenten van ESC-50, per fragment door de maker als CC0 vrijge
 
 Gemaakt met losse noten en slagen uit [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE) van Versilian Studios (CC0): Tromgeroffel, Slechte grap, Katsing, Jammer, Tadaa, Spanning, Toverstaf, Wiebel, Aambeeld, Zweepslag, Bubbels, Deur dicht, Paard galop, Paard stapt, Fanfare, Sleebellen, Kettingen.
 
+## Woordenlijst van de rijmhulp
+
+`web/woorden.js` bevat 17000 gewone woorden. De volgorde komt uit [wordfreq](https://github.com/rspeer/wordfreq) van Robyn Speer (gegevens onder CC BY-SA 4.0). We hielden alleen woorden over die in de woordenlijst van [OpenTaal](https://opentaal.org) staan (Revised BSD en CC BY 3.0). Het bestand `woorden.js` valt daarom onder CC BY-SA 4.0.
+
 ## Stemmen uit de speelhal
 
 Uit [Voiceover Pack](https://kenney.nl/assets/voiceover-pack) en [Voiceover Pack: Fighter](https://kenney.nl/assets/voiceover-pack-fighter) van Kenney (CC0): Loser, You lose en Wrong, en vier kreten waarin wij het laatste woord hebben weggepiept.

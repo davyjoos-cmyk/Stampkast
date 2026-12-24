@@ -42,21 +42,20 @@ De nummers komen uit de lijst met voorstellen van 22 december 2026.
 - [x] **Meer pads op het speelscherm**: 8, 16, 24 of 32, per blok van 8 een eigen kit.
 - [x] **Stem uit tekst**, met gevoel: roepen, fluisteren, blij, droevig, boos, bang en spook.
 
-## Nog te bouwen
+## Lijst van 24 december 2026
 
-De nummers 81 tot 140 komen uit de lijst van 24 december 2026.
-
-- [ ] **81. Klankjacht**: opdrachten zoals "zoek iets dat ploft". Na 8 opnames heb je een kit.
-- [ ] **82. Hele kit uit één geluid**, zoals een lepel.
-- [ ] **85. Je naam wordt een melodie.**
-- [ ] **89. Dierenorkest**: koe, kat en eend zingen je melodie.
-- [ ] **94. Stemvervormer** voor je eigen stem.
-- [ ] **96. Achterstevoren-spel**: praat omgekeerd en draai het om.
-- [ ] **99. Rijmhulp** voor je teksten.
-- [ ] **101. Koor van jezelf**, met één opname.
-- [ ] **102. Verzin een hoorspel** met één tik.
-- [ ] **109. Dirigent**: je gebaren sturen tempo en volume. Alleen in de apk.
-- [ ] **131. Tijdmachine**: grammofoon, oude radio, cassette of spelcomputer.
+- [x] **81. Klankjacht**: opdrachten zoals "zoek iets dat ploft". Na 8 opnames heb je een kit.
+- [x] **82. Hele kit uit één geluid**, zoals een lepel.
+- [x] **85. Je naam wordt een melodie.**
+- [x] **89. Dierenorkest**: koe, kat en eend zingen je melodie.
+- [x] **94. Stemvervormer** voor je eigen stem.
+- [x] **96. Achterstevoren-spel**: praat omgekeerd en draai het om.
+- [x] **99. Rijmhulp** voor je teksten.
+- [x] **101. Koor van jezelf**, met één opname.
+- [x] **102. Verzin een hoorspel** met één tik.
+- [x] **109. Dirigent**: je gebaren sturen tempo en volume. Alleen in de apk.
+- [x] **131. Tijdmachine**: grammofoon, oude radio, cassette of spelcomputer.
+- [x] **Dj**: een nummer met losse sporen (Suno) laden, dempen, lussen en op de pads zetten.
 
 ## Nog na te kijken op een echte gsm
 
@@ -66,5 +65,7 @@ De nummers 81 tot 140 komen uit de lijst van 24 december 2026.
 - [ ] Zang en muziek scheiden met een echt nummer.
 - [ ] Ruis weghalen uit een echte opname.
 - [ ] Aftellen met de stem en het volume van je gsm.
-- [ ] Schudden en kantelen.
+- [ ] Schudden, kantelen en dirigeren.
+- [ ] Dj met een echt Suno-nummer en zijn losse sporen.
+- [ ] Stemvervormer, koor en klankjacht met de echte microfoon.
 - [ ] Stem uit tekst met de Nederlandse stemmen van het toestel.
