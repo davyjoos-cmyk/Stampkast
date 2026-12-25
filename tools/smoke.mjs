@@ -21,7 +21,8 @@ if (process.argv[2] === 'sleutel') {
 }
 if (process.argv[2] === 'claude') { // een nepsleutel: de echte server hoort hem te weigeren
   ok('sleutel bewaard', await run(`return stampClaude.has()&&!document.getElementById('clv').hidden`));
-  ok('de pagina kan niet bij de sleutel', await run(`const k=[];for(const o of[window.StampClaude,window.stampClaude])for(const n in o)k.push(n);return !k.some(n=>/get|read|lees/i.test(n))&&StampClaude.key===undefined`));
+  const names = await run(`const k=[];for(const n in StampClaude)k.push(n);return k.sort().join()`);
+  ok('de pagina kan niet bij de sleutel: ' + names, names === 'ask,askKey,forgetKey,hasKey,stop' && await run(`return StampClaude.hasKey()===true`));
   await run(`document.getElementById('clq').value='test';document.getElementById('clb').click()`);
   let t = ''; for (let i = 0; i < 120; i++) { await sleep(500); t = await run(`return document.getElementById('clb').textContent==='Stop'?'':document.getElementById('clm').textContent`); if (t) break; }
   ok('claude antwoordt: ' + t, /aanvaardt je sleutel niet/.test(t)); ws.close(); process.exit();
