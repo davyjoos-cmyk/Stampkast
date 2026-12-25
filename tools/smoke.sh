@@ -34,6 +34,17 @@ node tools/smoke.mjs map; sleep 4
 adb exec-out screencap -p > shots/5-map.png
 if tap "use this folder" && sleep 2 && tap "allow"; then sleep 3; node tools/smoke.mjs reserve || R=1; else R=1; fi
 adb shell "ls -l /sdcard/Download/Stampkast | grep reserve" || { echo "FOUT: geen reservekopie in de map"; R=1; }
+echo "Claude:"
+NEP=sk-ant-nep-sleutel-voor-de-test
+node tools/smoke.mjs sleutel || R=1; sleep 3
+adb shell input text "$NEP"; sleep 1
+if tap "bewaar"; then sleep 3; node tools/smoke.mjs claude || R=1; else R=1; fi
+adb exec-out screencap -p > shots/6-claude.png
+KLUIS=$(adb shell run-as be.stampkast.app cat shared_prefs/claude.xml)
+if echo "$KLUIS" | grep -q 'name="sleutel"' && ! echo "$KLUIS" | grep -q "$NEP"; then echo "ok    sleutel staat versleuteld op het toestel"; else echo "FOUT  sleutel ontbreekt of is leesbaar"; R=1; fi
+if adb logcat -d | grep -q "$NEP"; then echo "FOUT  sleutel staat in het logboek"; R=1; fi
+node tools/smoke.mjs wis; sleep 2
+if tap "wis"; then sleep 2; node tools/smoke.mjs gewist || R=1; else R=1; fi
 echo "Updateknop:"
 adb shell appops set be.stampkast.app REQUEST_INSTALL_PACKAGES allow
 node tools/smoke.mjs update || R=1

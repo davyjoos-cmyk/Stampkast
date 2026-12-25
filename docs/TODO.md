@@ -55,10 +55,12 @@ De nummers komen uit de lijst met voorstellen van 22 december 2026.
 - [x] **102. Verzin een hoorspel** met één tik.
 - [x] **109. Dirigent**: je gebaren sturen tempo en volume. Alleen in de apk.
 - [x] **131. Tijdmachine**: grammofoon, oude radio, cassette of spelcomputer.
+- [x] **Claude** in de apk, met een eigen API-sleutel.
 - [x] **Dj**: een nummer met losse sporen (Suno) laden, dempen, lussen en op de pads zetten.
 
 ## Nog na te kijken op een echte gsm
 
+- [ ] Claude met een echte sleutel: hoorspel, beat, liedjestekst, Suno en soundbank.
 - [ ] Beatbox naar beat met een echte stem.
 - [ ] Zanglooper: loopt je stem gelijk na "Meet de vertraging"?
 - [ ] Een volledige update via de updateknop.

@@ -216,11 +216,12 @@ input[type=range]::-moz-range-thumb{width:18px;height:30px;border-radius:5px;bac
 #rps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;text-align:center;font-size:14px}#rps div{background:var(--trk);border-radius:8px;padding:8px 2px}#rps div b{display:block;font-size:22px}#rps .nu{background:var(--key2);color:#10211f}
 #djs{display:grid;gap:6px}#djs div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}#djs button{min-height:52px;font-size:16px}#djs button[data-i]{background:var(--trk);color:var(--glow);text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#hub #djs button[data-i][aria-pressed=true]{background:var(--key2);color:#10211f}#djc{width:100%;height:56px;border-radius:8px;display:block}#djl{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#djl button{padding:0 2px}
 #svg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}#svg button{padding:0 3px;font-size:14.5px;min-height:50px}#hub button:disabled{opacity:.45}#rjl{display:flex;flex-wrap:wrap;gap:6px}#rjl button{min-height:40px;padding:0 11px}#kjb{display:grid;grid-template-columns:repeat(8,1fr);gap:5px}#kjb i{height:12px;border-radius:6px;background:var(--trk)}#kjb i.on{background:var(--key2)}#asp{display:grid;grid-template-columns:1fr 1fr;gap:6px;text-align:center;font-size:14px}#asp div{background:var(--trk);border-radius:8px;padding:8px 2px}#asp b{display:block;font-size:22px}#asp .nu{background:var(--key2);color:#10211f}
-@media(min-width:700px){#hta{grid-template-columns:repeat(6,1fr)}#fkn{grid-template-columns:repeat(4,minmax(0,1fr))}#rga{grid-template-columns:1fr 1fr}}
+#hta.ze{grid-template-columns:repeat(4,1fr)}#hta.ze button{font-size:14px}#clo{white-space:pre-wrap;overflow-wrap:anywhere;background:rgba(0,0,0,.28);border-radius:10px;padding:12px;font-size:15px;line-height:1.45;-webkit-user-select:text;user-select:text}#clo.mo{font-family:ui-monospace,monospace;font-size:14px;overflow-x:auto;white-space:pre}#clr,#cls,#clv,#cll,#cld{display:grid;gap:10px;min-width:0}#clr[hidden],#cls[hidden],#clv[hidden]{display:none}#clv>*,#clr>*{min-width:0}#cll button{text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:var(--trk);color:var(--glow)}#cls ol{margin:0;padding-left:22px;display:grid;gap:6px;font-size:15px;line-height:1.4}
+@media(min-width:700px){#hta{grid-template-columns:repeat(6,1fr)}#hta.ze{grid-template-columns:repeat(7,1fr)}#fkn{grid-template-columns:repeat(4,minmax(0,1fr))}#rga{grid-template-columns:1fr 1fr}}
 </style>
 <div id="hub" role="dialog" aria-modal="true" aria-label="Feest en spel" hidden>
 <div class="top"><button id="hux">Sluit</button><h2>Feest en spel</h2></div>
-<div id="hta" role="tablist"><button role="tab" data-n="0">Aftellen</button><button role="tab" data-n="1">Feest</button><button role="tab" data-n="4">Dj</button><button role="tab" data-n="2">Hoorspel</button><button role="tab" data-n="5">Stem</button><button role="tab" data-n="3">Spelletjes</button></div>
+<div id="hta" role="tablist"><button role="tab" data-n="0">Aftellen</button><button role="tab" data-n="1">Feest</button><button role="tab" data-n="4">Dj</button><button role="tab" data-n="2">Hoorspel</button><button role="tab" data-n="5">Stem</button><button role="tab" data-n="3">Spelletjes</button><button role="tab" data-n="6" id="hcl" hidden>Claude</button></div>
 <div class="hp" id="h0">
  <label>Wanneer is het zover?<select id="cdw"><option value="jaar">Middernacht op oudjaar</option><option value="uur">Op een uur dat ik kies</option><option value="min">Over een aantal minuten</option><option value="proef">Proef: over 20 seconden</option></select></label>
  <label id="cdul" hidden>Uur<input id="cdu" type="time" value="20:00"></label><label id="cdml" hidden>Minuten<input id="cdm" type="number" inputmode="numeric" min="1" max="600" value="5"></label>
@@ -275,6 +276,18 @@ input[type=range]::-moz-range-thumb{width:18px;height:30px;border-radius:5px;bac
  <h3>Koor van jezelf</h3><p>Eén opname wordt een heel koor. Zing een korte zin voor het mooiste resultaat.</p><div class="g2"><select id="kvs" aria-label="Soort koor"></select><button id="kvg">Maak koor</button></div>
  <h3>Bewaar deze stem</h3><div class="g2"><button id="svp">Op de pad</button><button id="svb">Bij Samples</button></div>
  <h3>Rijmhulp</h3><textarea id="rjt" rows="5" maxlength="3000" aria-label="Je tekst" placeholder="Typ een zin. Ik zoek rijm op het laatste woord."></textarea><div class="g2"><button class="big" id="rjz">Zoek rijm</button><button id="rjs">Lees voor</button></div><select id="rjv" aria-label="Stem om voor te lezen"></select><p id="rjm" role="status"></p><div id="rjl"></div>
+</div>
+<div class="hp" id="h6" hidden>
+ <div id="cls"><h3 style="margin-top:0">Claude schrijft mee</h3><p>Claude schrijft hoorspelen, beats, liedjesteksten en soundbanks voor je. Daarvoor heb je een eigen sleutel met tegoed nodig.</p>
+ <ol><li>Maak een account op platform.claude.com.</li><li>Koop tegoed.</li><li>Maak een API-sleutel en kopieer hem.</li><li>Kom terug en plak hem hier.</li></ol>
+ <div class="g2"><button id="clp">Open de website</button><button class="big" id="cla">Vul sleutel in</button></div><p>De sleutel staat versleuteld op dit toestel. Hij gaat niet mee in een reservekopie. Deel hem met niemand.</p><p id="cly" role="status"></p></div>
+ <div id="clv" hidden><label>Wat wil je maken?<select id="clt"></select></label>
+ <label>Beschrijf het<textarea id="clq" rows="4" maxlength="2000" style="min-height:104px"></textarea></label>
+ <label class="ck" id="clw"><input type="checkbox" id="clck"><span id="clx"></span></label>
+ <button class="big" id="clb">Vraag het</button><p id="clm" role="status"></p>
+ <div id="clr" hidden><h3 id="cln"></h3><div id="clo" tabindex="0"></div><div id="cld"></div></div>
+ <div id="clh" hidden><h3 style="margin-bottom:8px">Eerder gemaakt</h3><div id="cll"></div></div>
+ <h3>Instellingen</h3><label>Model<select id="clg"></select></label><p id="clc"></p><p>Dit is een schatting. Het echte bedrag staat op platform.claude.com. Wat je hier vraagt, gaat naar Anthropic.</p><div class="g2"><button id="cli">Andere sleutel</button><button id="cle">Wis sleutel</button></div></div>
 </div>
 <div id="cdr" hidden><canvas id="cdc"></canvas><p id="cdl" style="font-size:19px"></p><div id="cdn" role="timer"></div><p id="cdx"></p><button class="stop" id="cdo" style="position:relative">Stop</button></div>
 </div>
@@ -1366,7 +1379,7 @@ function hub(v){if(v==huOn)return;huOn=v;$v('hub',!v);document.body.style.overfl
  if(v){hubReady();hTab(huN);$('hux').focus({preventScroll:true})}else{if(NR)NR();cdStop();hsStop();rsStop();rgStop();hStop();ui()}}
 async function hubReady(){if(!huR){huR=true;fUI();cUI();hLib();$('fms').textContent='Geluiden laden';try{await echt();$('fms').textContent=''}catch{huR=false;$('fms').textContent='De opnames zijn niet geladen. Sluit dit scherm en probeer het opnieuw.'}}
  for(const i of['fks','hag']){const w=$(i).value;$(i).innerHTML=hKeuze();if(w)$(i).value=w}if($('hag').selectedIndex<1)$('hag').value='g:Applaus';await tVoice()}
-function hTab(n){huN=n;if(n!=3){rsStop();rgStop()}if(n!=2)hsStop();if(NR)NR();[0,1,2,3,4,5].forEach(i=>$v('h'+i,i!=n));[...$('hta').children].forEach(b=>b.setAttribute('aria-selected',b.dataset.n==n));if(n==4)djOpen()}
+function hTab(n){huN=n;if(n!=3){rsStop();rgStop()}if(n!=2)hsStop();if(NR)NR();[0,1,2,3,4,5,6].forEach(i=>$v('h'+i,i!=n));[...$('hta').children].forEach(b=>b.setAttribute('aria-selected',b.dataset.n==n));if(n==4)djOpen();if(n==6)clUI()}
 $('hta').onclick=e=>{const b=btn(e);if(b)hTab(+b.dataset.n)};$('gohub').onclick=()=>{audio();hub(true)};$('hux').onclick=()=>hub(false);addEventListener('hashchange',()=>hub(location.hash=='#feest'));
 window.addEventListener('keydown',e=>{if(!huOn)return;if(e.key=='Escape'){$('cdr').hidden?hub(false):cdStop()}if(!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))e.stopImmediatePropagation()},true);
 /* ---------- aftellen ---------- */
@@ -1650,10 +1663,108 @@ $('tms2').innerHTML=opts(TM.map(t=>t[0]));$('tms2').onchange=e=>{const t=TM[+e.t
 /* ---------- dirigent ---------- */
 const DGT={t:[],g:0,up:false,v:1};function dirig(e){const a=e.acceleration?.x!=null?e.acceleration:null,g=e.accelerationIncludingGravity;if(!a&&g?.x==null)return;MV.n++;const m=a?Math.hypot(a.x,a.y,a.z):Math.abs(Math.hypot(g.x,g.y,g.z)-9.81),t=performance.now();DGT.g=Math.max(DGT.g*.96,m);if(!lvOn||!G)return;if(m>4.5&&m>DGT.g*.62&&!DGT.up&&t-(DGT.t.at(-1)||0)>280){DGT.up=true;DGT.t.push(t);DGT.t=DGT.t.slice(-6);if(DGT.t.length>3){const d=DGT.t.slice(1).map((x,i)=>x-DGT.t[i]);if(d.every(x=>x<1300)){const s=[...d].sort((a,b)=>a-b),b=60000/s[s.length>>1];if(b>50&&b<200&&Math.abs(b-S.bpm)>1.5)setB(S.bpm+(b-S.bpm)*.6);if(!on&&DGT.t.length>4)start()}else DGT.t=DGT.t.slice(-1)}DGT.v=clamp(.25+DGT.g/16,.3,1.1);G.dk.gain.setTargetAtTime(DGT.v,AC.currentTime,.15)}else if(m<2.6)DGT.up=false}
 djUI();ssUI();kjUI();asUI();
+/* ---------- Claude: alleen in de app, met de eigen sleutel van de gebruiker ---------- */
+/* prijs per miljoen tokens in dollar: invoer, uitvoer (december 2026) */
+const CLM=[['claude-sonnet-5-6','Sonnet, de beste keuze',2,10],['claude-haiku-5-5','Haiku, snel en het goedkoopst',.1,.5],['claude-opus-5-6','Opus, de slimste en duurste',4,20]],
+clStr=d=>({type:'string',description:d}),clObj=p=>({type:'object',properties:p,required:Object.keys(p),additionalProperties:false}),clEnum=l=>({type:'string',enum:l}),
+clGel=()=>[...new Set([...(window.ECHT||[]),...GEL].flatMap(g=>g[1].map(x=>x[0])))].join(', '),
+clRij=l=>l.map(v=>'.xXor'[v]).join(''),clBas=P=>P.b.map(b=>b?b[0]+(b[1]?'a':'')+(b[2]?'s':''):'.').join(' '),clNot=l=>l.map(n=>n.length?n.join(','):'.').join(' '),
+clBeat=()=>{const P=S.pats[S.cur];return`tempo ${S.bpm}, swing ${S.swing}, kit ${KITS[S.kit].n}, toon ${NOTE[S.key]}, ladder ${SC[S.scale][0]}\n${S.tr.map((t,i)=>`spoor${i+1} (${t.smp?'eigen sample '+(t.name||''):KITS[t.kit].s[t.snd][0]}): ${clRij(P.d[i])}`).join('\n')}\nbas: ${clBas(P)}\nmelodie: ${clNot(P.m)}\nakkoorden: ${clNot(P.c)}`},
+CLB='Je helpt in Stampkast, een drumcomputer en geluidsdoos voor Vlaamse gebruikers. Schrijf Nederlands zoals in Vlaanderen, tenzij de vraag een andere taal noemt. Geef alleen wat gevraagd is, zonder uitleg eromheen. Schrijf altijd nieuwe tekst en neem geen bestaande liedjesteksten over.\n\n';
+/* per taak: naam, voorbeeld, keuzevakje, instructie, vorm, bestaand werk, tonen, gebruiken */
+const CLT={
+hs:{n:'Hoorspel',ph:'Een kabouter die zijn muts kwijt is, met oma en een boze gans',ck:'Werk verder op mijn huidige script',ef:'medium',
+ sys:()=>`Schrijf een hoorspel van ongeveer een minuut, tenzij de vraag een andere lengte noemt: 12 tot 20 regels, met een duidelijk begin en een grappig of verrassend einde. Korte zinnen die goed klinken als een computerstem ze voorleest.
+
+Vorm van het script, een ding per regel:
+Naam: tekst
+Naam (gevoel): tekst
+[geluid]
+[+ geluid] speelt door de volgende zin heen
+[achtergrond: geluid] loopt door tot [achtergrond stop]
+[stilte 2] wacht twee seconden
+[muziek] zet de beat van de gebruiker eronder, tot [muziek stop]
+
+Gevoel is een van: roept, fluistert, blij, droevig, boos, bang, spook.
+Gebruik liefst deze namen, want die hebben al een stem: ${castAll().map(p=>p.n).join(', ')}. Een nieuwe naam mag als het verhaal dat vraagt.
+Gebruik voor geluiden alleen deze namen, letterlijk: ${clGel()}.
+Gebruik vierkante haken alleen voor geluiden. Geen opmaak en geen andere regieaanwijzingen.`,
+ sc:()=>clObj({titel:clStr('Hoogstens 40 tekens'),script:clStr('Het volledige script, regels gescheiden door een nieuwe regel')}),
+ nu:()=>$('hsc').value.trim(),ok:r=>leesS(r.script).R.some(x=>x.k=='zeg'),toon:r=>r.script,doe:'Maak dit hoorspel',
+ zet:async r=>{const t=$('hsc').value;if(t.trim()&&t!=r.script&&t!=vzL&&!HV.some(v=>v[1]==t)&&!hLijst.some(h=>h.s==t))$('hbw').click();$('hsc').value=r.script.slice(0,8000);$('hnm').value=r.titel;hTab(2);await hMaak()}},
+bt:{n:'Beat',ph:'Een vrolijke polka voor een tractorstoet, 130 bpm',ck:'Pas mijn huidige beat aan',ef:'medium',
+ sys:()=>`Maak een beat van een maat: 16 stappen, 4 stappen per tel (stap 1, 5, 9 en 13 vallen op de tel).
+
+Drums: 8 sporen. Elk spoor is een tekst van precies 16 tekens. "." is stil, "x" een gewone slag, "X" een harde slag, "o" een zachte slag, "r" een roffel. Laat sporen die je niet nodig hebt helemaal stil.
+De geluiden op spoor 1 tot 8 hangen af van de kit:
+${KITS.map(k=>k.n+': '+k.s.map(x=>x[0]).join(', ')).join('\n')}
+
+Bas: precies 16 delen met een spatie ertussen. "." is stil. Een cijfer van 0 tot 9 is een trap van de toonladder, 0 is de grondtoon. Zet er "a" achter voor een accent en "s" om naar de volgende noot te glijden, bijvoorbeeld "0a . . 0 . . 3s 4".
+Melodie en akkoorden: ook precies 16 delen met een spatie ertussen, met trappen van 0 tot 9. Meerdere noten tegelijk met een komma, bijvoorbeeld "0,2,4". Zet akkoorden meestal alleen op stap 1 of op 1 en 9.
+Zorg dat drums, bas en melodie bij elkaar passen en dat de maat goed in een lus loopt. Laat ruimte: niet elke stap hoeft een noot.`,
+ sc:()=>clObj({titel:clStr('Hoogstens 40 tekens'),tempo:{type:'integer',description:'50 tot 200'},swing:{type:'integer',description:'0 tot 60, 0 is strak'},kit:clEnum(KITS.map(k=>k.n)),toon:clEnum(NOTE),ladder:clEnum(SC.map(s=>s[0])),...Object.fromEntries([1,2,3,4,5,6,7,8].map(i=>['spoor'+i,clStr('16 tekens')])),basklank:clEnum(WAV),bas:clStr('16 delen'),melodieklank:clEnum(TIM.map(t=>t.n)),melodie:clStr('16 delen'),akkoorden:clStr('16 delen')}),
+ nu:clBeat,ok:r=>clPat(r).d.some(l=>l.some(Boolean)),toon:r=>{const P=clPat(r),K=KITS[clK(r)];return`${clBpm(r)} bpm, ${r.toon} ${r.ladder.toLowerCase()}, kit ${r.kit}\n${P.d.map((l,i)=>l.some(Boolean)?clRij(l)+'  '+(r.mee?S.tr[i].name||KITS[S.tr[i].kit].s[S.tr[i].snd][0]:K.s[i][0]):'').filter(Boolean).join('\n')}`},mono:1,doe:'Zet in mijn patroon en speel',
+ zet:r=>{if(vr)throw NL('Stop eerst je opname.');act(()=>{const P=clPat(r);S.bpm=clBpm(r);S.swing=num(r.swing,0,100,0)|0;S.key=Math.max(0,NOTE.indexOf(r.toon));S.scale=Math.max(0,SC.findIndex(s=>s[0]==r.ladder));
+   if(r.mee)P.x=S.pats[S.cur].x;else{const k=clK(r);S.kit=k;S.tr=S.tr.map((t,i)=>t.smp?t:{...TR0,kit:k,snd:i});S.fx={...FX0};S.bs={...BS0,wave:Math.max(0,WAV.indexOf(r.basklank))};S.ms={...MS0,snd:Math.max(0,TIM.findIndex(t=>t.n==r.melodieklank)),vol:48};S.cs={...CS0}}S.pats[S.cur]=P});fitAll();hub(false);audio();if(!on)start();$('msg').textContent=r.titel+' staat in patroon '+(S.cur+1)+'. Met Ongedaan maken krijg je je vorige beat terug.'}},
+tx:{n:'Liedjestekst of rap',ph:'Een rap over tien katten in een huis in Aalst',ck:'Werk verder op de tekst bij Rijmhulp',ef:'medium',
+ sys:()=>'Schrijf een liedjestekst of rap die goed in de mond ligt: een vast ritme, zuiver rijm en regels van ongeveer gelijke lengte. Standaard twee strofes van 4 tot 8 regels en een refrein, tenzij de vraag iets anders zegt. Zet boven elk deel een kopje op een eigen regel, zoals "Refrein". Geen andere opmaak.',
+ sc:()=>clObj({titel:clStr('Hoogstens 40 tekens'),tekst:clStr('De volledige tekst')}),nu:()=>$('rjt').value.trim(),ok:r=>r.tekst.trim(),toon:r=>r.tekst,doe:'Zet bij Rijmhulp',
+ zet:r=>{$('rjt').value=r.tekst.slice(0,3000);hTab(5);$('rjt').scrollIntoView({block:'center'});rSay('')}},
+su:{n:'Hulp voor Suno',ph:'Een meezinger voor carnaval over een oude tractor',ck:'Gebruik tempo en toon van mijn beat, en de tekst bij Rijmhulp',ef:'medium',
+ sys:()=>'Maak alles klaar om een nummer te maken in Suno.\nstijl: een beschrijving in het Engels, hoogstens 400 tekens, met genre, sfeer, instrumenten, soort zang, taal van de zang en tempo. Noem geen artiesten of bestaande nummers.\ntekst: de volledige songtekst in de taal van de vraag, hoogstens 2500 tekens, met Suno-kopjes tussen vierkante haken op een eigen regel, zoals [Intro], [Verse 1], [Chorus], [Bridge] en [Outro].',
+ sc:()=>clObj({titel:clStr('Hoogstens 40 tekens'),stijl:clStr('Engels, hoogstens 400 tekens'),tekst:clStr('Songtekst met kopjes')}),nu:()=>`tempo ${S.bpm} bpm, toon ${NOTE[S.key]} ${SC[S.scale][0].toLowerCase()}${$('rjt').value.trim()?'\ntekst:\n'+$('rjt').value.trim():''}`,ok:r=>r.tekst.trim(),toon:r=>'Stijl\n'+r.stijl+'\n\nTekst\n'+r.tekst,kop:[['Kopieer stijl','stijl'],['Kopieer tekst','tekst'],['Kopieer titel','titel']]},
+sb:{n:'Soundbank',ph:'Kreten van een boze supporter langs het voetbalveld',ck:'',ef:'low',
+ sys:()=>`Bedenk een soundbank: precies 8 korte klanken die je op pads kunt spelen. Elke klank is een kreet die een computerstem uitspreekt (hoogstens 6 woorden) of een geluid. Kies bij soort het gevoel van de stem, of "Geluid". Bij "Geluid" is de tekst letterlijk een van deze namen: ${clGel()}. Een scheldwoord vervang je door *piep*. Gebruik 5 tot 8 kreten en de rest geluiden, tenzij de vraag iets anders zegt.`,
+ sc:()=>clObj({titel:clStr('Hoogstens 40 tekens'),klanken:{type:'array',description:'Precies 8 klanken',items:clObj({soort:clEnum([...FEEL.map(f=>f[0]),'Geluid']),tekst:clStr('Kreet of naam van het geluid')})}}),
+ nu:()=>'',ok:r=>clRows(r).some(x=>x.length>1),toon:r=>clRows(r).filter(x=>x.length>1).map((x,i)=>(i+1)+'. '+(x[0]=='@'?'Geluid: '+x.slice(1):x.slice(1)+(+x[0]?' ('+FEEL[+x[0]][0].toLowerCase()+')':''))).join('\n'),doe:'Zet in Soundbank',
+ zet:async r=>{hub(false);document.querySelector('#tabs [data-n="6"]').click();if($('bkx').hidden)await $('bko').onclick();const b=['Van Claude',r.titel,'nl',clRows(r)];let i=BANK.findIndex(x=>x[0]=='Van Claude');if(i<0){i=BANK.push(b)-1;$('bth').insertAdjacentHTML('beforeend',`<optgroup label="Van Claude"><option value="${i}"></option></optgroup>`)}else BANK[i]=b;$('bth').querySelector(`option[value="${i}"]`).textContent=r.titel;$('bth').value=i;$('bth').onchange();$('bth').scrollIntoView({block:'center'})}},
+vr:{n:'Vrije vraag',ph:'Hoe maak ik een beat die goed is om op te rappen?',ck:'Vertel erbij hoe mijn beat nu is',ef:'low',
+ sys:()=>'Beantwoord de vraag kort en praktisch, in hoogstens 150 woorden, in gewone tekst zonder opmaak. De app heeft 8 drumsporen met 16 stappen, bas, melodie, akkoorden, effecten, een sampler, een soundbank met stemmen, een hoorspelmaker en een dj-scherm voor losse sporen. Weet je iets niet zeker over de app, zeg dat dan.',
+ sc:()=>null,nu:clBeat,ok:r=>r.tekst,toon:r=>r.tekst,kop:[['Kopieer','tekst']]}};
+const clK=r=>Math.max(0,KITS.findIndex(k=>k.n==r.kit)),clBpm=r=>num(+r.tempo,50,200,118)|0,
+clPat=r=>cleanP({d:parse([1,2,3,4,5,6,7,8].map(i=>r['spoor'+i].replace(/[\s|]/g,''))),b:pB(r.bas.trim().replace(/\s+/g,' ')),m:pM(r.melodie.trim().replace(/\s+/g,' ')),c:pM(r.akkoorden.trim().replace(/\s+/g,' '))}),
+clRows=r=>{const L=r.klanken.slice(0,8).map(k=>{const t=k.tekst.trim().slice(0,80);if(k.soort!='Geluid')return Math.max(0,FEEL.findIndex(f=>f[0]==k.soort))+t;const g=zoekG(t);return g?.startsWith('g:')?'@'+g.slice(2):'0'+t});while(L.length<8)L.push('0');return L};
+let clNu=null,clL=[],clBz=false;const clSay=m=>{$('clm').textContent=m},CLK='stampkast-claude';
+const clOpt=()=>{let o={};try{o=JSON.parse(localStorage.getItem(CLK))||{}}catch{}const m=new Date().toISOString().slice(0,7);return{m,md:CLM.some(x=>x[0]==o.md)?o.md:CLM[0][0],c:o.m==m?+o.c||0:0,n:o.m==m?+o.n||0:0}},clZet=o=>{try{localStorage.setItem(CLK,JSON.stringify({...clOpt(),...o}))}catch{}},
+clGeld=d=>{const c=d*100;return c<.1?'minder dan 0,1 dollarcent':(c<10?c.toFixed(1):Math.round(c)).toString().replace('.',',')+' dollarcent'},
+clTel=()=>{const o=clOpt();$('clc').textContent=o.n?`Deze maand: ${o.n} ${o.n==1?'vraag':'vragen'}, ongeveer ${clGeld(o.c)}.`:'Deze maand nog niets gevraagd.'},
+/* wat de server terugstuurt, in gewone woorden */
+clFout=(s,b)=>{let e={};try{e=JSON.parse(b).error||{}}catch{}const m=String(e.message||'');
+ if(s==0)return'Geen verbinding met Claude. Controleer je internet en probeer opnieuw.';if(s==1)return'Er staat geen sleutel meer op dit toestel. Vul hem opnieuw in.';
+ if(s==401)return'Claude aanvaardt je sleutel niet. Vul hem opnieuw in, of maak een nieuwe.';if(s==402||/credit balance|billing/i.test(m))return'Je tegoed is op. Koop tegoed bij op platform.claude.com.';
+ if(s==403)return'Met deze sleutel mag je dit model niet gebruiken. Kies een ander model.';if(s==404)return'Dit model bestaat niet meer. Kies een ander model, of werk de app bij.';
+ if(s==429)return/spend|limit.*month|usage limit/i.test(m+JSON.stringify(e))?'Je hebt je maandlimiet bereikt. Je kunt die aanpassen op platform.claude.com.':'Te veel vragen kort na elkaar. Wacht een minuut en probeer opnieuw.';
+ if(s>=500)return'Claude heeft het nu te druk. Probeer het over een minuut opnieuw.';return'Claude begreep de vraag van de app niet'+(m?': '+m.slice(0,160):'.')};
+function clUI(){const h=!!window.stampClaude?.has();$v('cls',h);$v('clv',!h);if(!h)return;const T=CLT[$('clt').value];$('clq').placeholder='Bijvoorbeeld: '+T.ph;$v('clw',!T.ck);$('clw').style.display=T.ck?'':'none';$('clx').textContent=T.ck;clTel()}
+function clToon(e){clNu=e;$v('clr',!e);if(!e)return;const T=CLT[e.k];$('cln').textContent=e.r.titel||T.n;$('clo').textContent=T.toon(e.r);$('clo').classList.toggle('mo',!!T.mono);$('cld').innerHTML=(T.doe?`<button class="big" data-c="doe">${T.doe}</button>`:'')+(T.kop||[]).map(([n,k])=>`<button data-c="${k}">${n}</button>`).join('')}
+function clLijst(){$v('clh',!clL.length);$('cll').innerHTML=clL.map((e,i)=>`<button data-i="${i}">${esc(CLT[e.k].n)}: ${esc(e.r.titel||e.q)}</button>`).join('')}
+/* controleert de vorm: alles wat terugkomt is tekst en wordt nooit uitgevoerd */
+function clLees(k,x){const T=CLT[k],r=x&&typeof x=='object'?x:{},o={mee:r.mee?1:0};const s=T.sc();if(!s)o.tekst=String(r.tekst||'').slice(0,6000);else for(const p in s.properties){const t=s.properties[p].type;o[p]=t=='integer'?+r[p]||0:t=='array'?(Array.isArray(r[p])?r[p].slice(0,8):[]).map(z=>({soort:String(z?.soort||''),tekst:String(z?.tekst||'')})):String(r[p]??'').slice(0,8000)}
+ if('titel'in o)o.titel=o.titel.replace(/\s+/g,' ').trim().slice(0,40)||T.n;return T.ok(o)?o:null}
+function clVraag(k,q,mee){const T=CLT[k],nu=mee&&T.ck?T.nu():'',f=T.sc();return{model:$('clg').value,max_tokens:8000,system:CLB+T.sys(),output_config:{effort:T.ef,...(f?{format:{type:'json_schema',schema:f}}:{})},messages:[{role:'user',content:(nu?`<huidig_werk>\n${nu.slice(0,9000)}\n</huidig_werk>\n\nVertrek van dit huidige werk en behoud wat ik niet wil veranderen.\n\n`:'')+q}]}}
+async function clGo(){if(clBz){stampClaude.stop();return}const k=$('clt').value,T=CLT[k],q=$('clq').value.trim();if(!q){clSay('Schrijf eerst wat je wilt.');$('clq').focus();return}
+ clBz=true;$('clb').textContent='Stop';let t0=Date.now();const tik=setInterval(()=>clSay(`Claude denkt na, ${Math.round((Date.now()-t0)/1000)} s`),1000);clSay('Claude denkt na');
+ try{await echt().catch(()=>{});const mee=!!T.ck&&$("clck").checked,b=clVraag(k,q,mee),a=await stampClaude.ask(b);if(a.status!=200)throw NL(clFout(a.status,a.body));let m;try{m=JSON.parse(a.body)}catch{throw NL(clFout(0))}
+  const u=m.usage||{},P=CLM.find(x=>x[0]==b.model),c=((+u.input_tokens||0)*P[2]+(+u.output_tokens||0)*P[3])/1e6,o=clOpt();clZet({c:o.c+c,n:o.n+1});
+  if(m.stop_reason=='refusal')throw NL('Dit wil Claude niet schrijven. Probeer een ander onderwerp.');if(m.stop_reason=='max_tokens')throw NL('Het antwoord werd te lang. Vraag iets korters.');
+  const tx=(m.content||[]).filter(x=>x.type=='text').map(x=>x.text).join('');let r=null;try{r=clLees(k,{...(T.sc()?JSON.parse(tx):{tekst:tx}),mee})}catch{}if(!r)throw NL('Dit antwoord kan ik niet gebruiken. Probeer het nog eens, of vraag het anders.');
+  const e={k,q:q.slice(0,200),r,t:Date.now()};clL.unshift(e);clL=clL.slice(0,20);put('claude',clL);clLijst();clToon(e);clSay(`Klaar. Dit kostte ongeveer ${clGeld(c)}.`);$('clr').scrollIntoView({block:'start',behavior:'smooth'})
+ }catch(x){clSay(x.nl||(x.message=='gestopt'?'Gestopt. Een deel van de vraag kan toch aangerekend zijn.':x.message=='bezig'?'De vorige vraag loopt nog. Wacht even.':'Dat lukte niet. Probeer het opnieuw.'))}
+ clearInterval(tik);clBz=false;$('clb').textContent='Vraag het';clUI()}
+async function clKop(t){try{await navigator.clipboard.writeText(t)}catch{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';$('hub').append(a);a.select();const ok=document.execCommand('copy');a.remove();if(!ok){clSay('Kopiëren lukte niet. Houd de tekst ingedrukt om hem te kopiëren.');return}}clSay('Gekopieerd.')}
+$('clt').innerHTML=Object.entries(CLT).map(([k,t])=>`<option value="${k}">${t.n}</option>`).join('');$('clg').innerHTML=CLM.map(m=>`<option value="${m[0]}">${m[1]}</option>`).join('');$('clg').value=clOpt().md;
+$('clt').onchange=()=>{$("clck").checked=false;clUI()};$('clg').onchange=e=>clZet({md:e.target.value});$('clb').onclick=clGo;$('cla').onclick=$('cli').onclick=()=>stampClaude.key();$('cle').onclick=()=>stampClaude.forget();$('clp').onclick=()=>{location.href='https://platform.claude.com'};
+$('cld').onclick=async e=>{const b=btn(e);if(!b||!clNu||tBusy||hBz)return;const k=b.dataset.c;if(k!='doe'){clKop(clNu.r[k]);return}try{await CLT[clNu.k].zet(clNu.r)}catch(x){clSay(x.nl||'Dat lukte niet. Probeer het opnieuw.')}};
+$('cll').onclick=e=>{const b=btn(e);if(b){clToon(clL[+b.dataset.i]);$('clr').scrollIntoView({block:'start'})}};
+const clNaar=k=>{hTab(6);$('clt').value=k;$("clck").checked=false;clUI()};
+if(window.stampClaude){$v('hcl',false);$('hta').classList.add('ze');stampClaude.onkey=s=>{clUI();if(s=='ja')$('clq').focus();clSay(s=='fout'?'De sleutel kon niet veilig bewaard worden op dit toestel.':s=='ja'?'De sleutel staat klaar.':'');$('cly').textContent=s=='fout'?'De sleutel kon niet veilig bewaard worden op dit toestel.':s=='weg'?'De sleutel is gewist.':s=='stuk'?'De sleutel op dit toestel is niet meer leesbaar. Vul hem opnieuw in.':''};
+ for(const[na,k]of[['hvz','hs'],['rjz','tx']]){const b=document.createElement('button');b.textContent='Vraag het aan Claude';b.dataset.cl=k;b.onclick=()=>clNaar(k);(na=='rjz'?$(na).parentElement:$(na)).after(b)}}
+const clLoad=async()=>{const l=await get('claude');if(Array.isArray(l))clL=l.slice(0,20).flatMap(e=>{try{const r=CLT[e?.k]&&clLees(e.k,e.r);return r?[{k:e.k,q:String(e.q||'').slice(0,200),r,t:+e.t||0}]:[]}catch{return[]}});clLijst()};
+clUI();
 /* ---------- begin ---------- */
 all();libUI();frame();if(location.hash=='#live')live(true);
-(async()=>{DB=await openDB();if(!DB)return;const o=await get('state'),lb=await get('lib'),bb=await get('bib'),kk=await get('kits'),kl=await get('klanken'),se=await get('set');mergeX({snds:kl,set:se},1);if(Array.isArray(bb))bib=bb.map(cleanB);if(Array.isArray(kk))kts=kk.flatMap(k=>{try{return[cleanKit(k)]}catch{return[]}});bibUI();kitUI();await hubLoad();if(Array.isArray(lb)){lib=lb;libUI()}if(!o||hist.length||on)return;
- try{const n=await loadSmp(clean(o));if(hist.length)return;S=n;last=JSON.stringify(S);all();const keep=new Set(['state','lib',...samples.keys(),'bib','kits','klanken','set','cast','hs','feest','feestmuziek','dj',...lib.flatMap(l=>l.s?.tr?smpIds(l.s):[]),...bib.map(b=>b.id),...kts.flatMap(smpIds)]);
+(async()=>{DB=await openDB();if(!DB)return;const o=await get('state'),lb=await get('lib'),bb=await get('bib'),kk=await get('kits'),kl=await get('klanken'),se=await get('set');mergeX({snds:kl,set:se},1);if(Array.isArray(bb))bib=bb.map(cleanB);if(Array.isArray(kk))kts=kk.flatMap(k=>{try{return[cleanKit(k)]}catch{return[]}});bibUI();kitUI();await hubLoad();await clLoad();if(Array.isArray(lb)){lib=lb;libUI()}if(!o||hist.length||on)return;
+ try{const n=await loadSmp(clean(o));if(hist.length)return;S=n;last=JSON.stringify(S);all();const keep=new Set(['state','lib',...samples.keys(),'bib','kits','klanken','set','cast','hs','feest','feestmuziek','dj','claude',...lib.flatMap(l=>l.s?.tr?smpIds(l.s):[]),...bib.map(b=>b.id),...kts.flatMap(smpIds)]);
  const q=DB.transaction('kv','readwrite').objectStore('kv').getAllKeys();q.onsuccess=()=>{for(const k of q.result)if(!keep.has(k))try{q.source.delete(k)}catch{}}}catch{}})();
 }
 </script>

@@ -8,11 +8,19 @@ Drumcomputer, sampler en groovebox. Dezelfde pagina draait in de browser en als 
 2. Open het bestand en sta installeren uit deze bron toe als Android dat vraagt.
 3. Is er een nieuwe versie, dan meldt de app dat bovenaan. Tik op **Werk bij**. Je beats blijven staan.
 
-De app werkt zonder internet. Alleen de updateknop gebruikt het. Bestanden die je bewaart, komen in `Download/Stampkast`.
+De app werkt zonder internet. Alleen de updateknop en Claude gebruiken het. Bestanden die je bewaart, komen in `Download/Stampkast`.
 
 Bij **Bewaren** kun je een automatische reservekopie aanzetten. De app bewaart dan elke dag alles in een map die je zelf kiest en houdt de laatste vijf kopieën.
 
 De stem uit tekst komt van de spraakmotor van Android. De webversie op claude.ai gebruikt een eigen robotstem (meSpeak, GPL), die niet in deze repository of in de apk zit.
+
+## Claude
+
+Bij **Feest en spel**, **Claude** kun je hoorspelen, beats, liedjesteksten en soundbanks laten schrijven. Je hebt een eigen API-sleutel met tegoed nodig van platform.claude.com.
+
+- Je vult de sleutel in de app in. Zet hem nooit in deze repository.
+- Hij staat versleuteld op het toestel (Android Keystore), gaat alleen naar `api.anthropic.com` en gaat niet mee in reservekopieën.
+- De webpagina in de app krijgt de sleutel niet te zien. `Claude.java` stuurt de vragen.
 
 ## Hoe het werkt
 

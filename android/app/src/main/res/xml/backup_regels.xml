@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Vanaf Android 12: de Claude-sleutel gaat niet mee in een reservekopie en niet naar een nieuw toestel. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="sharedpref" path="claude.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="sharedpref" path="claude.xml" />
+    </device-transfer>
+</data-extraction-rules>

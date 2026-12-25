@@ -14,6 +14,20 @@ if (process.argv[2] === 'reserve') {
   let t = ''; for (let i = 0; i < 40 && !/Laatste|lukte niet/.test(t); i++) { await sleep(500); t = await run(`return document.getElementById('bk-t').textContent`); }
   ok('reservekopie: ' + t, /Laatste/.test(t)); ws.close(); process.exit();
 }
+if (process.argv[2] === 'sleutel') {
+  await run(`document.getElementById('gohub').click();document.getElementById('hcl').click()`);
+  ok('claude vraagt om een sleutel', await run(`return !stampClaude.has()&&!document.getElementById('cls').hidden`));
+  await run(`document.getElementById('cla').click()`); ws.close(); process.exit();
+}
+if (process.argv[2] === 'claude') { // een nepsleutel: de echte server hoort hem te weigeren
+  ok('sleutel bewaard', await run(`return stampClaude.has()&&!document.getElementById('clv').hidden`));
+  ok('de pagina kan niet bij de sleutel', await run(`const k=[];for(const o of[window.StampClaude,window.stampClaude])for(const n in o)k.push(n);return !k.some(n=>/get|read|lees/i.test(n))&&StampClaude.key===undefined`));
+  await run(`document.getElementById('clq').value='test';document.getElementById('clb').click()`);
+  let t = ''; for (let i = 0; i < 120; i++) { await sleep(500); t = await run(`return document.getElementById('clb').textContent==='Stop'?'':document.getElementById('clm').textContent`); if (t) break; }
+  ok('claude antwoordt: ' + t, /aanvaardt je sleutel niet/.test(t)); ws.close(); process.exit();
+}
+if (process.argv[2] === 'wis') { await run(`document.getElementById('cle').click()`); ws.close(); process.exit(); }
+if (process.argv[2] === 'gewist') { ok('sleutel gewist', await run(`return !stampClaude.has()&&!document.getElementById('cls').hidden`)); await run(`stampBack()`); ws.close(); process.exit(); }
 if (process.argv[2] === 'update') {
   await run(`StampUpdater.pretend(0);document.querySelector('#tabs [data-n="5"]').click();document.getElementById('upd-ask').click()`);
   let t = ''; for (let i = 0; i < 40 && !/is er$/.test(t); i++) { await sleep(500); t = await run(`return document.getElementById('upd-t').textContent`); }

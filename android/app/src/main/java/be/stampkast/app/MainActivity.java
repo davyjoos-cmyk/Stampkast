@@ -21,7 +21,7 @@ import android.webkit.WebViewClient;
 
 import androidx.webkit.WebViewAssetLoader;
 
-/** Toont de Stampkast-pagina uit de app zelf. Er is geen internet nodig. */
+/** Toont de Stampkast-pagina uit de app zelf. Alleen updates en Claude gebruiken internet. */
 public class MainActivity extends Activity {
     private static final String HOST = "appassets.androidplatform.net";
     private static final String START = "https://" + HOST + "/assets/www/index.html";
@@ -88,6 +88,7 @@ public class MainActivity extends Activity {
         web.addJavascriptInterface(backup, "StampBackup");
         speech = new Speech(this);
         web.addJavascriptInterface(speech, "StampSpeaker");
+        web.addJavascriptInterface(new Claude(this), "StampClaude");
         web.loadUrl(START);
     }
 

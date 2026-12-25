@@ -33,6 +33,19 @@
     };
   }
 
+  // Claude: de app stuurt de vraag. De sleutel blijft in Android, deze pagina krijgt hem nooit te zien.
+  const C = window.StampClaude;
+  if (C) {
+    let wait = null, n = 0;
+    window.stampClaudeDone = m => { if (wait?.id === m.id) { const w = wait; wait = null; w.ok({ status: m.status, body: m.body }); } };
+    window.stampClaudeKey = ({ s }) => window.stampClaude.onkey?.(s);
+    window.stampClaude = {
+      has: () => C.hasKey(), key: () => C.askKey(), forget: () => C.forgetKey(),
+      ask: body => new Promise((ok, no) => { const id = String(++n); if (wait) return no(new Error('bezig')); wait = { id, ok, no }; if (!C.ask(id, JSON.stringify(body))) { wait = null; no(new Error('bezig')); } }),
+      stop: () => { C.stop(); const w = wait; wait = null; w?.no(new Error('gestopt')); },
+    };
+  }
+
   window.stampBack = () => {                                // true: de pagina heeft de terugknop afgehandeld
     for (const [box, close] of [['show', 'shx'], ['cdr', 'cdo'], ['hub', 'hux'], ['live', 'lx']]) if (document.getElementById(box)?.hidden === false) { document.getElementById(close).click(); return true; }
     return false;
