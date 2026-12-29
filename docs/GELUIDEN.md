@@ -13,11 +13,14 @@ Ingekort uit de fragmenten van ESC-50, per fragment door de maker als CC0 vrijge
 | Lach | [laugh.mp3](http://www.freesound.org/people/smartxxd/sounds/244526/) | smartxxd |
 | Giechel | [laughs2.wav](http://www.freesound.org/people/sagetyrtle/sounds/36164/) | sagetyrtle |
 | Hoest | [Male sick cough](http://www.freesound.org/people/tgfcoder/sounds/146873/) | tgfcoder |
+| Schaterlach | [0524laugh.wav](http://www.freesound.org/people/sagetyrtle/sounds/73123/) | sagetyrtle |
 | Boer | [Essen schluerfen schmatzgen ruelpsen trinken Stuhl schieben 2.WAV](http://www.freesound.org/people/diggy/sounds/207836/) | diggy |
 | Nies | [Female Sneeze](http://www.freesound.org/people/domvoice/sounds/150231/) | domvoice |
 | Snurken | [Snoring](http://www.freesound.org/people/Erik%20Pritzens/sounds/151557/) | Erik Pritzens |
 | Slurp | [drinking from a cup (sipping)](http://www.freesound.org/people/scottc6115/sounds/204202/) | scottc6115 |
 | Baby huilt | [JM_HUMAN_Baby 01c - Crying.wav](http://www.freesound.org/people/Julien%20Matthey/sounds/167077/) | Julien Matthey |
+| Baby brult | [01 baby crying hard and long.wav](http://www.freesound.org/people/PickleJones/sounds/151080/) | PickleJones |
+| Rietje | [Fast food soda with ice, sip slurp straw.wav](http://www.freesound.org/people/MentalSanityOff/sounds/188191/) | MentalSanityOff |
 | Koe | [Cow mooing in south of France (Limousin)](http://www.freesound.org/people/felix.blume/sounds/163727/) | felix.blume |
 | Varken | [Pig_Grunts_Snorts_Breathing_Hackney_City_Farm.wav](http://www.freesound.org/people/tompallant/sounds/257858/) | tompallant |
 | Schaap | [Sheep_in_field.aiff](http://www.freesound.org/people/zwier/sounds/200329/) | zwier |
@@ -29,6 +32,15 @@ Ingekort uit de fragmenten van ESC-50, per fragment door de maker als CC0 vrijge
 | Kikker | [file0306_pond_frog_bird_3.wav](http://www.freesound.org/people/maphill/sounds/187201/) | maphill |
 | Krekels | [emmentaler crickets.wav](http://www.freesound.org/people/Zozzy/sounds/59102/) | Zozzy |
 | Vogel | [Song thrush (pevchiy drozd)](http://www.freesound.org/people/urupin/sounds/122616/) | urupin |
+| Vogels | [binaural-birds-06-05-2013.flac](http://www.freesound.org/people/dwareing/sounds/187769/) | dwareing |
+| Grote hond | [Blaffende hond2.wav](http://www.freesound.org/people/zeshoog/sounds/59513/) | zeshoog |
+| Boze honden | [angry_dogs.wav](http://www.freesound.org/people/polipa/sounds/117271/) | polipa |
+| Boze kat | [MAD CAT !.wav](http://www.freesound.org/people/temawas/sounds/133047/) | temawas |
+| Varken gilt | [Pig Squealing.mp3](http://www.freesound.org/people/TheAcidRomance/sounds/260640/) | TheAcidRomance |
+| Stier | [Bulls and cows in a field in Missouri, USA.](http://www.freesound.org/people/felix.blume/sounds/202795/) | felix.blume |
+| Kudde schapen | [A herd of sheep are bleating, some dogs are barking and the horses are neighing... in a field in patagonia (Tierra del Fuego, Argentina)](http://www.freesound.org/people/felix.blume/sounds/197408/) | felix.blume |
+| Kakelende kip | [Polish hen cackling.wav](http://www.freesound.org/people/eksaa/sounds/232495/) | eksaa |
+| Vlieg | [flys-I.wav](http://www.freesound.org/people/galeku/sounds/46938/) | galeku |
 | Voetstappen | [Footsteps in Factory Hall on Wood and Concrete.wav](http://www.freesound.org/people/RutgerMuller/sounds/155858/) | RutgerMuller |
 | Kloppen | [pukanie1.wav](http://www.freesound.org/people/colo777/sounds/251426/) | colo777 |
 | Krakende deur | [creak.door.wav](http://www.freesound.org/people/UncleSigmund/sounds/132839/) | UncleSigmund |
@@ -40,6 +52,17 @@ Ingekort uit de fragmenten van ESC-50, per fragment door de maker als CC0 vrijge
 | Kerkklok | [Church Clock Strikes 12.wav](http://www.freesound.org/people/JarredGibb/sounds/219044/) | JarredGibb |
 | Tikkende klok | [Ticking_clock.wav](http://www.freesound.org/people/Adam_N/sounds/164688/) | Adam_N |
 | Inschenken | [pouring water into a cup.wav](http://www.freesound.org/people/Zabuhailo/sounds/145719/) | Zabuhailo |
+| Stappen in grind | [01-21 Footsteps, sneakers on gravel and leaves.wav](http://www.freesound.org/people/MentalSanityOff/sounds/218304/) | MentalSanityOff |
+| Stappen in sneeuw | [footsteps wet snow.wav](http://www.freesound.org/people/lwdickens/sounds/263501/) | lwdickens |
+| Bang gehijg | [Frightened Breathing.aiff](http://www.freesound.org/people/nickrave/sounds/112557/) | nickrave |
+| Druppel | [Water drop](http://www.freesound.org/people/Elfman-Rox/sounds/156907/) | Elfman-Rox |
+| Gedruppel | [Water droplets](http://www.freesound.org/people/l3ardoc/sounds/212604/) | l3ardoc |
+| Plons | [Water splash 6.wav](http://www.freesound.org/people/Adam_N/sounds/164595/) | Adam_N |
+| Handzaag | [Wood saw.wav](http://www.freesound.org/people/Ohrwurm/sounds/96606/) | Ohrwurm |
+| Glas valt | [Breaking Glass](http://www.freesound.org/people/ngruber/sounds/204777/) | ngruber |
+| Kerkklokken | [Church Bells.wav](http://www.freesound.org/people/sarson/sounds/150364/) | sarson |
+| Onweer | [thunderstorm.wav](http://www.freesound.org/people/raoul_slayer/sounds/101296/) | raoul_slayer |
+| Luchtalarm | [01052010 Tornado siren test.flac](http://www.freesound.org/people/thaighaudio/sounds/121532/) | thaighaudio |
 | Wekker | [alarm clock.wav](http://www.freesound.org/people/ZyryTSounds/sounds/219242/) | ZyryTSounds |
 | Toilet | [toilet flush](http://www.freesound.org/people/fabiopx/sounds/197913/) | fabiopx |
 | Blikje open | [cansound.wav](http://www.freesound.org/people/BranRainey/sounds/69165/) | BranRainey |
@@ -52,12 +75,20 @@ Ingekort uit de fragmenten van ESC-50, per fragment door de maker als CC0 vrijge
 | Helikopter | [Small Helicopter Takes Off](http://www.freesound.org/people/senorstudy/sounds/172649/) | senorstudy |
 | Vliegtuig | [Airliner Flyby.wav](http://www.freesound.org/people/mffm/sounds/235956/) | mffm |
 | Kettingzaag | [cutting_tree.wav](http://www.freesound.org/people/fkurz/sounds/169127/) | fkurz |
+| Stofzuiger | [hoover.mp3](http://www.freesound.org/people/winsx87/sounds/152020/) | winsx87 |
+| Tanden poetsen | [Brushing of the Teeth.wav](http://www.freesound.org/people/steviebones/sounds/144468/) | steviebones |
+| Keukenwekker | [Analog Timer](http://www.freesound.org/people/EagleStealthTeam/sounds/209698/) | EagleStealthTeam |
+| Piepwekker | [alarm beep electronic.wav](http://www.freesound.org/people/reecord2/sounds/96063/) | reecord2 |
+| Dubbele claxon | [horn.wav](http://www.freesound.org/people/guitarguy1985/sounds/54086/) | guitarguy1985 |
+| Motorfiets | [Motorbike Idling.wav](http://www.freesound.org/people/lmbubec/sounds/119455/) | lmbubec |
+| Straaljager | [ps_fast_flighby_01.wav](http://www.freesound.org/people/laribum/sounds/215447/) | laribum |
 | Vuurwerk | [Fireworks July 3, 2012](http://www.freesound.org/people/daveincamas/sounds/160563/) | daveincamas |
+| Vuurpijl | [Fireworks - explode and fizz.wav](http://www.freesound.org/people/soundmary/sounds/117615/) | soundmary |
 | Boze lach | [evil-laugh.wav](http://www.freesound.org/people/dlovere/sounds/167571/) | dlovere |
 
 ## Instrumenten
 
-Gemaakt met losse noten en slagen uit [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE) van Versilian Studios (CC0): Tromgeroffel, Slechte grap, Katsing, Jammer, Tadaa, Spanning, Toverstaf, Wiebel, Aambeeld, Zweepslag, Bubbels, Deur dicht, Paard galop, Paard stapt, Fanfare, Sleebellen, Kettingen.
+Gemaakt met losse noten en slagen uit [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE) van Versilian Studios (CC0): Tromgeroffel, Slechte grap, Katsing, Jammer, Tadaa, Spanning, Toverstaf, Wiebel, Aambeeld, Zweepslag, Pauken, Harp omhoog, Harp omlaag, Windgong, Trompetsein, Bubbels, Ufo, Ratel, Deur dicht, Paard galop, Paard stapt, Fanfare, Sleebellen, Hoempa, Kettingen.
 
 ## Woordenlijst van de rijmhulp
 
@@ -65,4 +96,4 @@ Gemaakt met losse noten en slagen uit [VSCO 2 Community Edition](https://github.
 
 ## Stemmen uit de speelhal
 
-Uit [Voiceover Pack](https://kenney.nl/assets/voiceover-pack) en [Voiceover Pack: Fighter](https://kenney.nl/assets/voiceover-pack-fighter) van Kenney (CC0): Loser, You lose en Wrong, en vier kreten waarin wij het laatste woord hebben weggepiept.
+Uit [Voiceover Pack](https://kenney.nl/assets/voiceover-pack) en [Voiceover Pack: Fighter](https://kenney.nl/assets/voiceover-pack-fighter) van Kenney (CC0): Loser, You lose, Wrong, Ready, Go, Fight, You win, Winner, Combo, Final round, Level up, Power up, New highscore, Time over, Congratulations, Hurry up, en vier kreten waarin wij het laatste woord hebben weggepiept.

@@ -85,6 +85,11 @@ if (!/geen stemmen/.test(tm)) {
   ok('32 pads', await run(`const b=document.getElementById('big');return /You stupid/.test(b.textContent)&&[...b.children].filter(x=>x.offsetParent).length===32`));
   await run(`document.getElementById('lx').click()`); await sleep(300);
 }
+await run(`const n=document.getElementById('bnn');n.value='4';n.onchange()`);
+bm = await bank('Beestenboel'); ok('grote soundbank: ' + bm, /klaar met 32 klanken/.test(bm));
+await run(`document.getElementById('bk1').click()`); await sleep(1500);
+ok('nieuwe geluiden op pads 1 tot 32', await run(`const b=document.getElementById('big');return /Boze kat/.test(b.textContent)&&/Stofzuiger/.test(b.textContent)&&[...b.children].filter(x=>x.offsetParent).length===32`));
+await run(`document.getElementById('lx').click();document.getElementById('undo').click();const n=document.getElementById('bnn');n.value='1';n.onchange()`); await sleep(300);
 await run(`document.getElementById('gohub').click()`); await sleep(2500);
 await run(`const w=document.getElementById('cdw');w.value='proef';w.onchange();document.getElementById('cdg').click()`);
 let cd = ''; for (let i = 0; i < 160; i++) { await sleep(500); cd = await run(`return document.getElementById('cdr').hidden?'':document.getElementById('cdn').textContent`); if (/nieuwjaar/.test(cd)) break; }
