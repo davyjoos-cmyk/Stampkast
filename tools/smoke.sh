@@ -18,7 +18,7 @@ grep -q stampkast shots/actief.txt || { echo "FOUT: de terugknop sloot de app in
 echo "Reservekopie:"
 tap() { # tikt op een knop van Android met deze tekst
   for _ in 1 2 3 4 5 6 7 8; do
-    adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
+    adb shell rm -f /sdcard/ui.xml; DUMP=$(adb shell uiautomator dump /sdcard/ui.xml 2>&1 || true)
     P=$(adb shell cat /sdcard/ui.xml | python3 -c "
 import re,sys
 for n in re.findall(r'<node[^>]*>', sys.stdin.read()):
@@ -28,7 +28,11 @@ for n in re.findall(r'<node[^>]*>', sys.stdin.read()):
     if [ -n "$P" ]; then adb shell input tap $P; return 0; fi
     sleep 1
   done
-  echo "FOUT: knop '$1' niet gevonden"; return 1
+  echo "FOUT: knop '$1' niet gevonden"
+  echo "  uiautomator: $DUMP"
+  echo "  op het scherm: $(adb shell cat /sdcard/ui.xml 2>/dev/null | grep -o ' text="[^"]\+"' | head -25 | tr '\n' ' ')"
+  adb shell dumpsys window | grep -E 'mCurrentFocus|Application Not Responding' | head -3
+  return 1
 }
 node tools/smoke.mjs map; sleep 4
 adb exec-out screencap -p > shots/5-map.png
