@@ -67,6 +67,7 @@ else {
   for (let i = 0; i < 90; i++) { await sleep(500); tm = await run(`return document.getElementById('tms').textContent`); if (/staat op pad|lukte/.test(tm)) break; }
   ok('stem uit tekst: ' + tm + ' ' + await run(`return document.getElementById('sn').textContent+', '+document.getElementById('ttt').value+' s'`), /staat op pad/.test(tm));
 }
+ok('spoor 9 tot 16 in het raster', await run(`const q=s=>document.querySelector(s),z=()=>[...document.querySelectorAll('.lane')].filter(l=>l.offsetParent).length;q('#bank [data-b="1"]').click();const a=z();q('#steps [data-s="2"]').click();const on=!!q('.lane:nth-child(9) i:nth-child(3)').dataset.v;q('#bank [data-b="2"]').click();const b=z();q('#steps [data-s="2"]').click();q('#bank [data-b="0"]').click();return a===8&&on&&b===16&&z()===8`));
 ok('kit bewaard', await run(`return document.querySelectorAll('.ki').length===1`));
 await run(`document.querySelector('#tabs [data-n="6"]').click();document.getElementById('bko').click()`); await sleep(2500);
 ok('geluiden geladen', await run(`return !!window.ECHT&&document.querySelectorAll('#bg-0 option').length>80`));
