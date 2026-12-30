@@ -48,6 +48,7 @@ if (process.argv[2] === 'gelijk') {
 }
 if (process.argv[2] === 'update') {
   await run(`StampUpdater.pretend(0);document.querySelector('#tabs [data-n="5"]').click();document.getElementById('upd-ask').click()`);
+  ok('updateknop staat bovenaan Bewaren', await run(`return document.querySelector('#p5 h2').textContent==='App'&&document.getElementById('upd-ask').offsetTop<document.getElementById('lname').offsetTop`));
   let t = ''; for (let i = 0; i < 40 && !/is er$/.test(t); i++) { await sleep(500); t = await run(`return document.getElementById('upd-t').textContent`); }
   ok('nieuwe versie gevonden: ' + t, /is er$/.test(t));
   await run(`document.getElementById('upd-go').click()`);

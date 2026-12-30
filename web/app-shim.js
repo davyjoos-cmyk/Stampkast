@@ -66,21 +66,24 @@
     const txt = el('span', { id: 'upd-t' }), go = el('button', { id: 'upd-go', textContent: 'Werk bij' }), no = el('button', { textContent: 'Later' });
     bar.append(txt, go, no); document.querySelector('main').prepend(bar);
     const h = el('h2', { textContent: 'App' }), row = el('div', { className: 'row' }), ver = el('p', { id: 'upd-v', textContent: 'Versie ' + U.version() }), ask = el('button', { id: 'upd-ask', textContent: 'Zoek update' });
-    row.append(ver, ask); document.getElementById('p5').append(h, row);
-    let asked = false;
-    const look = by => { asked = by; if (by) ver.textContent = 'Even kijken'; U.check(); try { localStorage.setItem('stampkast-update', Date.now()); } catch {} };
+    row.append(ver, ask); document.getElementById('p5').prepend(h, row);   // bovenaan, anders vind je hem niet
+    let asked = false, last = 0, later = '';
+    const look = by => { asked = by; last = Date.now(); if (by) ver.textContent = 'Even kijken'; U.check(); };
     window.stampUpdate = ({ s, v }) => {
-      if (s === 'new') { txt.textContent = `Versie ${v} is er`; go.hidden = false; bar.hidden = false; ver.textContent = `Versie ${v} staat klaar, bovenaan`; if (asked) bar.scrollIntoView({ block: 'center' }); }
+      if (s === 'new' && v === later && !asked) ver.textContent = `Versie ${v} staat klaar. Tik op Zoek update`;
+      else if (s === 'new') { later = ''; bar.dataset.v = v; txt.textContent = `Versie ${v} is er`; go.hidden = false; bar.hidden = false; ver.textContent = `Versie ${v} staat klaar, bovenaan`; if (asked) bar.scrollIntoView({ block: 'center' }); }
       else if (s === 'none') ver.textContent = `Versie ${U.version()} is de nieuwste`;
       else if (s === 'load') { go.hidden = true; txt.textContent = `Ophalen: ${v} %`; }
       else if (s === 'perm') { go.hidden = false; txt.textContent = 'Sta toe dat Stampkast apps installeert, kom terug en tik nog eens op Werk bij'; }
       else if (s === 'ready') { go.hidden = false; txt.textContent = 'Bevestig de installatie in het scherm van Android'; }
       else if (s === 'err') { go.hidden = false; const m = 'Dat lukte niet. Controleer je internet en probeer opnieuw.'; if (!bar.hidden) txt.textContent = m; if (asked) ver.textContent = m; }
     };
-    ask.onclick = () => look(true); no.onclick = () => { bar.hidden = true; };
+    ask.onclick = () => look(true); no.onclick = () => { bar.hidden = true; later = bar.dataset.v || ''; ver.textContent = `Versie ${later} staat klaar. Tik op Zoek update`; };
     go.onclick = () => { go.hidden = true; txt.textContent = 'Ophalen'; U.install(); };
-    let t = 0; try { t = +localStorage.getItem('stampkast-update') || 0; } catch {}
-    if (Date.now() - t > 6 * 3600e3 && navigator.onLine) setTimeout(() => look(false), 3000);
+    // Bij elke start, en als je na een half uur terugkomt. Niet terwijl er al een update klaarstaat of loopt.
+    const auto = () => { if (navigator.onLine && bar.hidden && !document.hidden) look(false); };
+    setTimeout(auto, 3000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - last > 18e5) setTimeout(auto, 1000); });
   });
   // Reservekopie: een keer per dag alles naar een map die je zelf kiest. De laatste vijf blijven staan.
   const B = window.StampBackup;
