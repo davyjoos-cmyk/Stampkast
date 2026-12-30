@@ -1,6 +1,6 @@
 # Geluiden
 
-Alle opnames in `web/geluiden.js` zijn CC0 (vrij van rechten). Naamsvermelding hoeft niet, maar we doen het graag. De andere geluiden berekent de app zelf.
+De opnames in `web/geluiden.js` zijn CC0 (vrij van rechten), op twee historische fragmenten na (zie Echte stemmen). Naamsvermelding hoeft niet, maar we doen het graag. De andere geluiden berekent de app zelf.
 
 ## Opnames van freesound.org
 
@@ -97,3 +97,14 @@ Gemaakt met losse noten en slagen uit [VSCO 2 Community Edition](https://github.
 ## Stemmen uit de speelhal
 
 Uit [Voiceover Pack](https://kenney.nl/assets/voiceover-pack) en [Voiceover Pack: Fighter](https://kenney.nl/assets/voiceover-pack-fighter) van Kenney (CC0): Loser, You lose, Wrong, Ready, Go, Fight, You win, Winner, Combo, Final round, Level up, Power up, New highscore, Time over, Congratulations, Hurry up, en vier kreten waarin wij het laatste woord hebben weggepiept.
+
+## Echte stemmen
+
+Twee historische fragmenten van de Amerikaanse overheid, zonder auteursrecht in de VS.
+
+- **Kennedy, 1961**: uit de inaugurele rede van president Kennedy, via het testbestand [jfk.flac](https://github.com/openai/whisper/blob/main/tests/jfk.flac) van Whisper.
+- **Houston, Apollo 13**: uit het radioverkeer van Apollo 13, [NASA](https://www.nasa.gov/historical-sounds/). NASA steunt deze app niet en is er niet bij betrokken.
+
+## Quotes
+
+De filmquotes zijn korte zinnen die de stem van je toestel uitspreekt. Er zitten geen fragmenten uit films in de app en geen nagemaakte stemmen van acteurs.

@@ -77,3 +77,4 @@ De nummers komen uit de lijst met voorstellen van 22 december 2026.
 - [x] **Klankbord**: elke kit, map, thema of alle geluiden als knoppen die samen het hele scherm vullen. Een soundbank kan 48 klanken hebben.
 - [x] **Gsm en tablet delen** via één bestand in Google Drive. Alleen in de apk.
 - [x] **Schermen voor een tablet**, staand en liggend.
+- [x] **Beroemde quotes**: 8 thema's van 8, op het klankbord, in de soundbank en op de grappenknop. Met twee echte historische opnames.
