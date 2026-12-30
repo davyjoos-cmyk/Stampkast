@@ -27,8 +27,24 @@ if (process.argv[2] === 'claude') { // een nepsleutel: de echte server hoort hem
   let t = ''; for (let i = 0; i < 120; i++) { await sleep(500); t = await run(`return document.getElementById('clb').textContent==='Stop'?'':document.getElementById('clm').textContent`); if (t) break; }
   ok('claude antwoordt: ' + t, /aanvaardt je sleutel niet/.test(t)); ws.close(); process.exit();
 }
+if (process.argv[2] === 'tablet') {
+  const m = await run(`return innerWidth+'x'+innerHeight`);
+  ok('liggende tablet ' + m + ': alles op een scherm', await run(`return innerWidth>=900&&document.documentElement.scrollHeight<=innerHeight&&[...document.querySelectorAll('.lane')].filter(l=>l.offsetParent).length===16&&document.getElementById('pads').getBoundingClientRect().bottom<innerHeight`)); ws.close(); process.exit();
+}
 if (process.argv[2] === 'wis') { await run(`document.getElementById('cle').click()`); ws.close(); process.exit(); }
 if (process.argv[2] === 'gewist') { ok('sleutel gewist', await run(`return !stampClaude.has()&&!document.getElementById('cls').hidden`)); await run(`stampBack()`); ws.close(); process.exit(); }
+// Gedeeld bestand: het venster van Android, dan schrijven, dan een wijziging van een ander toestel ophalen.
+const deel = async () => { let t = ''; for (let i = 0; i < 80; i++) { await sleep(500); t = await run(`return document.getElementById('gdg').disabled?'':document.getElementById('gdt').textContent`); if (/Gelijk met|kies het|bereikbaar|lukte|plaats/.test(t)) break; } return t; };
+if (process.argv[2] === 'deel') { await run(`document.querySelector('#tabs [data-n="5"]').click();document.getElementById('lname').value='Van gsm';document.getElementById('lsave').click();document.getElementById('gdn').click()`); ws.close(); process.exit(); }
+if (process.argv[2] === 'gedeeld') { const t = await deel(); ok('gedeeld bestand gemaakt: ' + t, /Gelijk met/.test(t)); ws.close(); process.exit(); }
+if (process.argv[2] === 'gelijk') {
+  await run(`document.getElementById('gdg').click()`); await sleep(1500); const t = await deel();
+  ok('van het andere toestel: ' + t, /Gelijk met/.test(t) && /1 beat/.test(t) && await run(`return [...document.querySelectorAll('.lib span')].some(x=>/Van tablet/.test(x.textContent))`));
+  const m = await run(`return document.getElementById('gdo').textContent`); ok('beat van de tablet te openen: ' + m, /tablet/.test(m));
+  await run(`document.querySelector('#gdo button').click()`); await sleep(1500);
+  ok('sample uit het gedeelde bestand', await run(`return document.getElementById('gdt').textContent.startsWith('De beat staat open')&&document.querySelector('.lane>button').textContent==='Tabletklap'`));
+  await run(`document.getElementById('undo').click();document.querySelector('#lib .lib [data-w]')`); ws.close(); process.exit();
+}
 if (process.argv[2] === 'update') {
   await run(`StampUpdater.pretend(0);document.querySelector('#tabs [data-n="5"]').click();document.getElementById('upd-ask').click()`);
   let t = ''; for (let i = 0; i < 40 && !/is er$/.test(t); i++) { await sleep(500); t = await run(`return document.getElementById('upd-t').textContent`); }
@@ -94,6 +110,12 @@ bm = await bank('Beestenboel'); ok('grote soundbank: ' + bm, /klaar met 32 klank
 await run(`document.getElementById('bk1').click()`); await sleep(1500);
 ok('nieuwe geluiden op pads 1 tot 32', await run(`const b=document.getElementById('big');return /Boze kat/.test(b.textContent)&&/Stofzuiger/.test(b.textContent)&&[...b.children].filter(x=>x.offsetParent).length===32`));
 await run(`document.getElementById('lx').click();document.getElementById('undo').click();const n=document.getElementById('bnn');n.value='1';n.onchange()`); await sleep(300);
+await run(`document.getElementById('kbg').click()`); await sleep(1500);
+ok('klankbord vult het scherm: ' + await run(`return document.querySelectorAll('#kbb button').length+' knoppen'`), await run(`const b=document.getElementById('kbb').getBoundingClientRect(),l=[...document.querySelectorAll('#kbb button')].map(x=>x.getBoundingClientRect());return l.length>8&&b.height>innerHeight*.6&&Math.max(...l.map(r=>r.bottom))>b.bottom-3&&Math.max(...l.map(r=>r.right))>b.right-3`));
+await run(`const s=document.getElementById('kbs');s.value='t:'+[...s.options].find(o=>o.text==='Klassiekers').value.slice(2);s.onchange({target:s})`); await sleep(1500);
+await run(`document.querySelector('#kbb button').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,cancelable:true}))`); await sleep(300);
+ok('klankbord speelt', await run(`return document.querySelectorAll('#kbb .hit').length===1`));
+ok('terugknop sluit het klankbord', await run(`stampBack();return document.getElementById('kbd').hidden`));
 await run(`document.getElementById('gohub').click()`); await sleep(2500);
 await run(`const w=document.getElementById('cdw');w.value='proef';w.onchange();document.getElementById('cdg').click()`);
 let cd = ''; for (let i = 0; i < 160; i++) { await sleep(500); cd = await run(`return document.getElementById('cdr').hidden?'':document.getElementById('cdn').textContent`); if (/nieuwjaar/.test(cd)) break; }

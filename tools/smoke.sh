@@ -38,6 +38,16 @@ node tools/smoke.mjs map; sleep 4
 adb exec-out screencap -p > shots/5-map.png
 if tap "use this folder" && sleep 2 && tap "allow"; then sleep 3; node tools/smoke.mjs reserve || R=1; else R=1; fi
 adb shell "ls -l /sdcard/Download/Stampkast | grep reserve" || { echo "FOUT: geen reservekopie in de map"; R=1; }
+echo "Gedeeld bestand:"
+node tools/smoke.mjs deel; sleep 4
+adb exec-out screencap -p > shots/7-delen.png
+if tap "save"; then
+  sleep 4; node tools/smoke.mjs gedeeld || R=1
+  adb exec-out screencap -p > shots/8-gedeeld.png
+  F=$(adb shell "find /sdcard -name 'Stampkast gedeeld*.zip' 2>/dev/null" | tr -d '\r' | head -1); echo "bestand: $F"
+  adb pull "$F" shots/gedeeld.zip && python3 tools/ander_toestel.py shots/gedeeld.zip && adb push shots/gedeeld.zip "$F" && sleep 2 && { node tools/smoke.mjs gelijk || R=1; } || R=1
+  rm -f shots/gedeeld.zip
+else R=1; fi
 echo "Claude:"
 NEP=sk-ant-nep-sleutel-voor-de-test
 node tools/smoke.mjs sleutel || R=1; sleep 3
@@ -49,6 +59,13 @@ if echo "$KLUIS" | grep -q 'name="sleutel"' && ! echo "$KLUIS" | grep -q "$NEP";
 if adb logcat -d | grep -q "$NEP"; then echo "FOUT  sleutel staat in het logboek"; R=1; fi
 node tools/smoke.mjs wis; sleep 2
 if tap "wis"; then sleep 2; node tools/smoke.mjs gewist || R=1; else R=1; fi
+echo "Tablet:"
+adb shell wm size 1600x2560; adb shell wm density 320; sleep 3
+adb exec-out screencap -p > shots/9-tablet-staand.png
+adb shell settings put system accelerometer_rotation 0; adb shell settings put system user_rotation 1; sleep 3
+node tools/smoke.mjs tablet || R=1
+adb exec-out screencap -p > shots/10-tablet-liggend.png
+adb shell settings put system user_rotation 0; adb shell wm size reset; adb shell wm density reset; sleep 3
 echo "Updateknop:"
 adb shell appops set be.stampkast.app REQUEST_INSTALL_PACKAGES allow
 node tools/smoke.mjs update || R=1

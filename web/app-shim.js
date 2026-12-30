@@ -47,7 +47,7 @@
   }
 
   window.stampBack = () => {                                // true: de pagina heeft de terugknop afgehandeld
-    for (const [box, close] of [['show', 'shx'], ['cdr', 'cdo'], ['hub', 'hux'], ['live', 'lx']]) if (document.getElementById(box)?.hidden === false) { document.getElementById(close).click(); return true; }
+    for (const [box, close] of [['show', 'shx'], ['cdr', 'cdo'], ['hub', 'hux'], ['kbd', 'kbx'], ['live', 'lx']]) if (document.getElementById(box)?.hidden === false) { document.getElementById(close).click(); return true; }
     return false;
   };
   addEventListener('DOMContentLoaded', () => {

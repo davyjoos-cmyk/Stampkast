@@ -26,11 +26,12 @@ public class MainActivity extends Activity {
     private static final String HOST = "appassets.androidplatform.net";
     private static final String START = "https://" + HOST + "/assets/www/index.html";
     private static final int ASK_FILE = 1, ASK_MIC = 2;
-    static final int ASK_FOLDER = 4;
+    static final int ASK_FOLDER = 4, ASK_SHARE = 5, ASK_SHARE_NEW = 6;
 
     private WebView web;
     private Backup backup;
     private Speech speech;
+    private Share share;
     private ValueCallback<Uri[]> fileResult;
     private PermissionRequest micRequest;
 
@@ -89,6 +90,8 @@ public class MainActivity extends Activity {
         speech = new Speech(this);
         web.addJavascriptInterface(speech, "StampSpeaker");
         web.addJavascriptInterface(new Claude(this), "StampClaude");
+        share = new Share(this);
+        web.addJavascriptInterface(share, "StampShare");
         web.loadUrl(START);
     }
 
@@ -147,6 +150,7 @@ public class MainActivity extends Activity {
     protected void onActivityResult(int code, int result, Intent data) {
         super.onActivityResult(code, result, data);
         if (code == ASK_FOLDER) backup.picked(result == RESULT_OK && data != null ? data.getData() : null);
+        if (code == ASK_SHARE || code == ASK_SHARE_NEW) share.picked(result == RESULT_OK && data != null ? data.getData() : null, code == ASK_SHARE_NEW);
         if (code != ASK_FILE || fileResult == null) return;
         Uri[] picked = null;
         if (result == RESULT_OK && data != null) {
@@ -187,6 +191,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onDestroy() {
         speech.close();
+        share.close();
         web.destroy();
         super.onDestroy();
     }

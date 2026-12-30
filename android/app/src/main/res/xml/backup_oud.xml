@@ -2,4 +2,5 @@
 <!-- Android 11 en ouder: de Claude-sleutel gaat nooit mee in een reservekopie. -->
 <full-backup-content>
     <exclude domain="sharedpref" path="claude.xml" />
+    <exclude domain="sharedpref" path="gedeeld.xml" />
 </full-backup-content>

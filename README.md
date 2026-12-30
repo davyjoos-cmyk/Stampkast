@@ -14,6 +14,17 @@ Bij **Bewaren** kun je een automatische reservekopie aanzetten. De app bewaart d
 
 De stem uit tekst komt van de spraakmotor van Android. De webversie op claude.ai gebruikt een eigen robotstem (meSpeak, GPL), die niet in deze repository of in de apk zit.
 
+## Gsm en tablet
+
+Dezelfde apk werkt op een gsm en op een tablet, staand en liggend. Zo blijven ze gelijk:
+
+1. Op het eerste toestel: **Bewaren**, **Nieuw gedeeld bestand**. Zet het in een map van je Google Drive.
+2. Op het tweede toestel: **Bewaren**, **Bestaand bestand**, en tik op datzelfde bestand.
+
+Beats, kits, samples, eigen klanken, personages, hoorspelen, de setlijst en het feestpaneel gaan mee. De nieuwste versie van elk ding wint, en wat je wist, verdwijnt op beide toestellen. De Claude-sleutel, Suno-nummers, feestmuziek en instellingen blijven per toestel. De app kijkt bij het openen, na een wijziging en af en toe zolang ze open staat. Op mobiele data wacht ze op wifi als het bestand groter is dan 5 MB.
+
+Het is één bestand en geen map, omdat de Drive-app andere apps geen hele map laat kiezen. Android vraagt of je het bestand kiest, dus de app kan niet bij de rest van je Drive. De code staat in `Share.java` (lezen en schrijven) en in de pagina (samenvoegen).
+
 ## Claude
 
 Bij **Feest en spel**, **Claude** kun je hoorspelen, beats, liedjesteksten en soundbanks laten schrijven. Je hebt een eigen API-sleutel met tegoed nodig van platform.claude.com.

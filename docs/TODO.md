@@ -74,3 +74,6 @@ De nummers komen uit de lijst met voorstellen van 22 december 2026.
 - [ ] Dj met een echt Suno-nummer en zijn losse sporen.
 - [ ] Stemvervormer, koor en klankjacht met de echte microfoon.
 - [ ] Stem uit tekst met de Nederlandse stemmen van het toestel.
+- [x] **Klankbord**: elke kit, map, thema of alle geluiden als knoppen die samen het hele scherm vullen. Een soundbank kan 48 klanken hebben.
+- [x] **Gsm en tablet delen** via één bestand in Google Drive. Alleen in de apk.
+- [x] **Schermen voor een tablet**, staand en liggend.
