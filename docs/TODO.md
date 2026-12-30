@@ -55,6 +55,7 @@ De nummers komen uit de lijst met voorstellen van 22 december 2026.
 - [x] **102. Verzin een hoorspel** met één tik.
 - [x] **109. Dirigent**: je gebaren sturen tempo en volume. Alleen in de apk.
 - [x] **131. Tijdmachine**: grammofoon, oude radio, cassette of spelcomputer.
+- [x] **Grote sets**: kits tot 32 pads, meerdere bestanden of een zip tegelijk, en de klanken van een kit staan bij Samples.
 - [x] **16 sporen in het raster**, met eigen volume, effecten en export. Oude beats krijgen pads 9 tot 16 als sporen 9 tot 16.
 - [x] **Grotere soundbank**: tot 32 klanken tegelijk, 52 nieuwe geluiden en 15 nieuwe thema's.
 - [x] **Claude** in de apk, met een eigen API-sleutel.

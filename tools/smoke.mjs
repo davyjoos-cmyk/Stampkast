@@ -50,7 +50,7 @@ ok('microfoon', await run(`try{const s=await navigator.mediaDevices.getUserMedia
 await run(`document.getElementById('lx').click();document.querySelector('#tabs [data-n="7"]').click();const b=document.getElementById('vbar');b.value='1';b.onchange({target:b});document.getElementById('vrec').click()`);
 let vm = ''; for (let i = 0; i < 40; i++) { await sleep(500); vm = await run(`return document.getElementById('vmsg').textContent`); if (/staat erin|niets te horen|Geen micro/.test(vm)) break; }
 ok('stem opnemen: ' + vm, /staat erin|niets te horen/.test(vm));
-await run(`if(document.getElementById('play').textContent==='Stop')document.getElementById('play').click();document.querySelector('#tabs [data-n="6"]').click();document.getElementById('ksave').click()`);
+await run(`if(document.getElementById('play').textContent==='Stop')document.getElementById('play').click();document.querySelector('#tabs [data-n="6"]').click();document.getElementById('ksave').click();document.querySelector('#kws button').click()`);
 await run(`document.querySelector('#tabs [data-n="2"]').click();document.getElementById('wtx').value='boem ts TAK ts';document.getElementById('wgo').click()`); await sleep(400);
 ok('ritme in woorden: ' + await run(`return document.getElementById('wms').textContent`), await run(`return /1 x kick, 1 x snare, 2 x hat/.test(document.getElementById('wms').textContent)`));
 await run(`document.querySelector('#views [data-v="2"]').click();document.getElementById('ctr').click()`); await sleep(400);
@@ -67,6 +67,9 @@ else {
   for (let i = 0; i < 90; i++) { await sleep(500); tm = await run(`return document.getElementById('tms').textContent`); if (/staat op pad|lukte/.test(tm)) break; }
   ok('stem uit tekst: ' + tm + ' ' + await run(`return document.getElementById('sn').textContent+', '+document.getElementById('ttt').value+' s'`), /staat op pad/.test(tm));
 }
+await run(`const w=f=>{const n=9000,b=new DataView(new ArrayBuffer(44+n*2)),s=(o,t)=>[...t].forEach((c,i)=>b.setUint8(o+i,c.charCodeAt()));s(0,'RIFF');b.setUint32(4,36+n*2,true);s(8,'WAVEfmt ');b.setUint32(16,16,true);b.setUint16(20,1,true);b.setUint16(22,1,true);b.setUint32(24,44100,true);b.setUint32(28,88200,true);b.setUint16(32,2,true);b.setUint16(34,16,true);s(36,'data');b.setUint32(40,n*2,true);for(let i=0;i<n;i++)b.setInt16(44+i*2,Math.sin(i*f)*20000,true);return b.buffer};const d=new DataTransfer();for(let i=1;i<13;i++)d.items.add(new File([w(.02+i*.004)],'proef '+i+'.wav',{type:'audio/wav'}));const e=document.getElementById('bfile');e.files=d.files;e.dispatchEvent(new Event('change'))`); await sleep(6000);
+ok('12 bestanden tegelijk: ' + await run(`return document.getElementById('bmsg').textContent`), await run(`document.querySelector('#bzet [data-a=open]').click();document.querySelector('#bzet [data-b="0"]').click();return document.querySelectorAll('#bli .bi').length===12`)); await sleep(800);
+ok('set staat op pads 1 tot 16', await run(`const l=[...document.querySelectorAll('.lane>button')].map(b=>b.textContent.trim());document.getElementById('undo').click();return l[0]==='proef 1'&&l[11]==='proef 12'`));
 ok('spoor 9 tot 16 in het raster', await run(`const q=s=>document.querySelector(s),z=()=>[...document.querySelectorAll('.lane')].filter(l=>l.offsetParent).length;q('#bank [data-b="1"]').click();const a=z();q('#steps [data-s="2"]').click();const on=!!q('.lane:nth-child(9) i:nth-child(3)').dataset.v;q('#bank [data-b="2"]').click();const b=z();q('#steps [data-s="2"]').click();q('#bank [data-b="0"]').click();return a===8&&on&&b===16&&z()===8`));
 ok('kit bewaard', await run(`return document.querySelectorAll('.ki').length===1`));
 await run(`document.querySelector('#tabs [data-n="6"]').click();document.getElementById('bko').click()`); await sleep(2500);

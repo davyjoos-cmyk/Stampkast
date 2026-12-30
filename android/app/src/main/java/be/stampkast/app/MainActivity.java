@@ -123,16 +123,17 @@ public class MainActivity extends Activity {
     private boolean chooseFile(ValueCallback<Uri[]> cb, WebChromeClient.FileChooserParams p) {
         if (fileResult != null) fileResult.onReceiveValue(null);
         fileResult = cb;
-        boolean audio = false, zip = false;
+        boolean audio = false, zip = false, json = false;
         for (String t : p.getAcceptTypes()) {
             audio |= t.contains("audio");
             zip |= t.contains("zip");
+            json |= t.contains("json");
         }
         // Projecten zijn json: niet elke bestandsapp herkent dat type, dus dan alles tonen.
-        Intent i = new Intent(Intent.ACTION_GET_CONTENT).addCategory(Intent.CATEGORY_OPENABLE).setType(audio && !zip ? "audio/*" : "*/*")
+        Intent i = new Intent(Intent.ACTION_GET_CONTENT).addCategory(Intent.CATEGORY_OPENABLE).setType(audio && !zip && !json ? "audio/*" : "*/*")
                 .putExtra(Intent.EXTRA_ALLOW_MULTIPLE, p.getMode() == WebChromeClient.FileChooserParams.MODE_OPEN_MULTIPLE);
         // Losse sporen van een nummer komen vaak in een zip.
-        if (zip) i.putExtra(Intent.EXTRA_MIME_TYPES, new String[]{"audio/*", "application/zip", "application/x-zip-compressed", "application/octet-stream"});
+        if (zip && !json) i.putExtra(Intent.EXTRA_MIME_TYPES, new String[]{"audio/*", "application/zip", "application/x-zip-compressed", "application/octet-stream"});
         try {
             startActivityForResult(i, ASK_FILE);
             return true;
