@@ -28,7 +28,8 @@ if (process.argv[2] === 'claude') { // een nepsleutel: de echte server hoort hem
   ok('claude antwoordt: ' + t, /aanvaardt je sleutel niet/.test(t)); ws.close(); process.exit();
 }
 if (process.argv[2] === 'tablet') {
-  const m = await run(`return innerWidth+'x'+innerHeight`);
+  await run(`document.querySelector('#bank [data-b="2"]').click()`); await sleep(300);
+  const m = await run(`return innerWidth+'x'+innerHeight+', pagina '+document.documentElement.scrollHeight+', pads tot '+Math.round(document.getElementById('pads').getBoundingClientRect().bottom)`);
   ok('liggende tablet ' + m + ': alles op een scherm', await run(`return innerWidth>=900&&document.documentElement.scrollHeight<=innerHeight&&[...document.querySelectorAll('.lane')].filter(l=>l.offsetParent).length===16&&document.getElementById('pads').getBoundingClientRect().bottom<innerHeight`)); ws.close(); process.exit();
 }
 if (process.argv[2] === 'wis') { await run(`document.getElementById('cle').click()`); ws.close(); process.exit(); }

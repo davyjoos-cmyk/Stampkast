@@ -46,7 +46,7 @@ adb exec-out screencap -p > shots/7-delen.png
 if tap "save"; then
   sleep 4; node tools/smoke.mjs gedeeld || R=1
   adb exec-out screencap -p > shots/8-gedeeld.png
-  F=$(adb shell "find /sdcard -name 'Stampkast gedeeld*.zip' 2>/dev/null" | tr -d '\r' | head -1); echo "bestand: $F"
+  F=$(adb shell "find /storage/emulated/0/ -name 'Stampkast gedeeld*.zip' 2>/dev/null" | tr -d '\r' | head -1); echo "bestand: $F"
   adb pull "$F" shots/gedeeld.zip && python3 tools/ander_toestel.py shots/gedeeld.zip && adb push shots/gedeeld.zip "$F" && sleep 2 && { node tools/smoke.mjs gelijk || R=1; } || R=1
   rm -f shots/gedeeld.zip
 else R=1; fi
