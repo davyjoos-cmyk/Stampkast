@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 mkdir -p shots
+adb shell settings put global hide_error_dialogs 1 # het startscherm van de emulator loopt soms vast
 adb install -r android/app/build/outputs/apk/debug/app-debug.apk
 adb shell pm grant be.stampkast.app android.permission.RECORD_AUDIO
 adb shell am start -W -n be.stampkast.app/.MainActivity
@@ -25,6 +26,7 @@ for n in re.findall(r'<node[^>]*>', sys.stdin.read()):
     t = re.search(r' text=\"([^\"]*)\"', n); b = re.search(r'bounds=\"\[(\d+),(\d+)\]\[(\d+),(\d+)\]', n)
     if t and b and t[1].lower() == '$1'.lower():
         x1, y1, x2, y2 = map(int, b.groups()); print((x1 + x2) // 2, (y1 + y2) // 2); break")
+    if [ -z "$P" ] && adb shell cat /sdcard/ui.xml | grep -q "isn.*t responding"; then adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS >/dev/null; adb shell input keyevent KEYCODE_ENTER; adb shell am start -n be.stampkast.app/.MainActivity >/dev/null; fi
     if [ -n "$P" ]; then adb shell input tap $P; return 0; fi
     sleep 1
   done
