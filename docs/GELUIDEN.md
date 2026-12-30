@@ -107,4 +107,4 @@ Twee historische fragmenten van de Amerikaanse overheid, zonder auteursrecht in 
 
 ## Quotes
 
-De filmquotes zijn korte zinnen die de stem van je toestel uitspreekt. Er zitten geen fragmenten uit films in de app en geen nagemaakte stemmen van acteurs.
+De app bevat geen filmfragmenten: daar zitten rechten op. Eigen bestanden (WAV, MP3, zip) laad je op het klankbord bij Quotes. Ze blijven op je eigen toestellen en komen niet in deze repo.

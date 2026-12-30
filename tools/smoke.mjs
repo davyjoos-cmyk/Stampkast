@@ -117,10 +117,8 @@ ok('klankbord vult het scherm: ' + await run(`return document.querySelectorAll('
 await run(`const s=document.getElementById('kbs');s.value='t:'+[...s.options].find(o=>o.text==='Klassiekers').value.slice(2);s.onchange({target:s})`); await sleep(1500);
 await run(`document.querySelector('#kbb button').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,cancelable:true}))`); await sleep(300);
 ok('klankbord speelt', await run(`return document.querySelectorAll('#kbb .hit').length===1`));
-await run(`const s=document.getElementById('kbs');s.value='T:Quotes';s.onchange({target:s})`); await sleep(1500);
-await run(`const b=[...document.querySelectorAll('#kbb button')].find(b=>/Hasta/.test(b.textContent));b.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,cancelable:true}))`);
-let qt = ''; for (let i = 0; i < 40; i++) { await sleep(250); qt = await run(`return document.querySelector('#kbb .hit')?.textContent||document.getElementById('kbm').textContent`); if (qt) break; }
-ok('quote: ' + qt, /Hasta/.test(qt) || /passende stem/.test(qt));
+await run(`const s=document.getElementById('kbs');s.value='q:';s.onchange({target:s})`); await sleep(1500);
+ok('quotes: alleen echte opnames, met een knop voor eigen bestanden', await run(`const t=document.getElementById('kbb').textContent;return /Kennedy/.test(t)&&/Houston/.test(t)&&!/Hasta/.test(t)&&!document.getElementById('kbw').hidden`));
 ok('terugknop sluit het klankbord', await run(`stampBack();return document.getElementById('kbd').hidden`));
 await run(`document.getElementById('gohub').click()`); await sleep(2500);
 await run(`const w=document.getElementById('cdw');w.value='proef';w.onchange();document.getElementById('cdg').click()`);
