@@ -39,7 +39,11 @@ for n in re.findall(r'<node[^>]*>', sys.stdin.read()):
 }
 node tools/smoke.mjs map; sleep 4
 adb exec-out screencap -p > shots/5-map.png
-if tap "use this folder" && sleep 2 && tap "allow"; then sleep 3; node tools/smoke.mjs reserve || R=1; else R=1; fi
+map() { tap "use this folder" && sleep 2 && tap "allow"; }
+map || { # soms komt het bestandenscherm van de emulator niet op tijd: toon waarom en probeer een keer opnieuw
+  adb logcat -d | grep -E "START u0|documentsui|ANR in|Displayed|finishActivity|FATAL" | tail -25 | cut -c1-220
+  adb shell input keyevent KEYCODE_BACK; sleep 2; adb shell am start -n be.stampkast.app/.MainActivity >/dev/null; sleep 2; node tools/smoke.mjs map; sleep 6; echo "tweede poging"; map; }
+if [ $? = 0 ]; then sleep 3; node tools/smoke.mjs reserve || R=1; else R=1; fi
 adb shell "ls -l /sdcard/Download/Stampkast | grep reserve" || { echo "FOUT: geen reservekopie in de map"; R=1; }
 echo "Gedeeld bestand:"
 node tools/smoke.mjs deel; sleep 4
