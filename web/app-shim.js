@@ -31,6 +31,18 @@
       say: async ({ text, voice, rate, pitch }) => { const [id] = await ask(i => T.say(i, text, voice, rate, pitch), 40), b = atob(T.take(id)), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u.buffer; },
       install: () => T.install(),
     };
+    // Natuurlijke stemmen: een eigen spraakmotor op het toestel, met een model dat je een keer ophaalt.
+    const V = window.StampVoices;
+    if (V && V.state() !== 'geen') {
+      let wait = null;
+      window.stampStemStand = ({ p }) => wait?.p(p);
+      window.stampStemKlaar = ({ ok, waarom }) => { const w = wait; wait = null; ok ? w?.ok() : w?.no(new Error(waarom)); };
+      window.stampStem = {
+        staat: () => V.state(), metered: () => V.metered(), stop: () => V.stop(), wis: () => V.remove(),
+        haal: p => new Promise((ok, no) => { wait = { p, ok, no }; V.fetch(); }),
+        zeg: async q => { const [id] = await ask(i => V.say(i, q.tekst, q.sid, q.tempo, q.stap, q.taal), 180), b = atob(T.take(id)), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u.buffer; },
+      };
+    }
   }
 
   // Claude: de app stuurt de vraag. De sleutel blijft in Android, deze pagina krijgt hem nooit te zien.

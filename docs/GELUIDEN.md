@@ -108,3 +108,56 @@ Twee historische fragmenten van de Amerikaanse overheid, zonder auteursrecht in 
 ## Quotes
 
 De app bevat geen filmfragmenten: daar zitten rechten op. Eigen bestanden (WAV, MP3, zip) laad je op het klankbord bij Quotes. Ze blijven op je eigen toestellen en komen niet in deze repo.
+
+## Achtergronden voor het hoorspel
+
+`web/sfeer.js` bevat stukken van vijf seconden uit verschillende opnames, elk CC0 en via ESC-50. De klankkleur is gelijkgetrokken. De app legt er steeds andere stukjes van over elkaar, met vloeiende overgangen, zodat je geen lus hoort. Druppels en vonken berekent ze zelf.
+
+| Achtergrond | Origineel | Maker |
+| --- | --- | --- |
+| Regen | [Rain very heavy with thunder.wav](http://www.freesound.org/people/Danjocross/sounds/164206/) | Danjocross |
+| Regen | [rain.wav](http://www.freesound.org/people/schafferdavid/sounds/198321/) | schafferdavid |
+| Regen | [Wind and Sprinkling Rain](http://www.freesound.org/people/asbestos%20bill/sounds/181286/) | asbestos bill |
+| Regen | [Rain on Plastic Roof.WAV](http://www.freesound.org/people/gynation/sounds/82367/) | gynation |
+| Regen | [rain.wav](http://www.freesound.org/people/aumguy/sounds/180380/) | aumguy |
+| Regen | [medium heavey rain.wav](http://www.freesound.org/people/Walter_Odington/sounds/26222/) | Walter_Odington |
+| Regen | [Heavy rain - some people 2](http://www.freesound.org/people/jop9798/sounds/142006/) | jop9798 |
+| Regen | [Rain and Storm](http://www.freesound.org/people/josephsardin/sounds/177250/) | josephsardin |
+| Zee | [EXT RED SEA.wav](http://www.freesound.org/people/vhlam/sounds/133863/) | vhlam |
+| Zee | [Waves in sea.wav](http://www.freesound.org/people/Ryding/sounds/125966/) | Ryding |
+| Zee | [sea waves atmo.wav](http://www.freesound.org/people/monotraum/sounds/208810/) | monotraum |
+| Zee | [CFX-20130331-UK-DorsetSeaBeach02.wav](http://www.freesound.org/people/Carlvus/sounds/182613/) | Carlvus |
+| Wind | [winter wind 01a.aiff](http://www.freesound.org/people/klangfabrik/sounds/117504/) | klangfabrik |
+| Wind | [111224_04 wind.WAV](http://www.freesound.org/people/toiletrolltube/sounds/179496/) | toiletrolltube |
+| Wind | [roaring wind.aiff](http://www.freesound.org/people/klangfabrik/sounds/117773/) | klangfabrik |
+| Wind | [wind3.wav](http://www.freesound.org/people/eliasheuninck/sounds/29532/) | eliasheuninck |
+| Vuur | [burning-fire-steam.wav](http://www.freesound.org/people/laribum/sounds/213802/) | laribum |
+| Vuur | [Fire Crackling 01.mp3](http://www.freesound.org/people/kingsrow/sounds/182369/) | kingsrow |
+| Vuur | [Fire Crackling 01.wav](http://www.freesound.org/people/kingsrow/sounds/181563/) | kingsrow |
+| Vuur | [Fire.wav](http://www.freesound.org/people/Adam_N/sounds/164661/) | Adam_N |
+| Vuur | [Burning Fire](http://www.freesound.org/people/Vurca/sounds/189212/) | Vurca |
+| Krekels | [Evening_crickets.wav](http://www.freesound.org/people/adneonlux/sounds/195707/) | adneonlux |
+| Krekels | [crickets](http://www.freesound.org/people/FreethinkerAnon/sounds/129678/) | FreethinkerAnon |
+| Krekels | [Crickets and Other Insects](http://www.freesound.org/people/kslagerman/sounds/155766/) | kslagerman |
+| Vogels | [general birdsong.wav](http://www.freesound.org/people/keweldog/sounds/223127/) | keweldog |
+| Vogels | [bird chirps4.wav](http://www.freesound.org/people/keweldog/sounds/182795/) | keweldog |
+| Vogels | [starlings2.wav](http://www.freesound.org/people/keweldog/sounds/223125/) | keweldog |
+| Vogels | [binaural-birds-06-05-2013.flac](http://www.freesound.org/people/dwareing/sounds/187769/) | dwareing |
+| Trein | [Train passing by in the desert. Close recording. (California, USA)](http://www.freesound.org/people/felix.blume/sounds/136451/) | felix.blume |
+| Trein | [chichibu.wav](http://www.freesound.org/people/Heigh-hoo/sounds/88409/) | Heigh-hoo |
+| Trein | [On a train, through the window, going from Slavutich to Chernobyl](http://www.freesound.org/people/felix.blume/sounds/188945/) | felix.blume |
+| Trein | [Between two wagons on a train in Argentina](http://www.freesound.org/people/felix.blume/sounds/165791/) | felix.blume |
+| Motor | [Diesel-drive.wav](http://www.freesound.org/people/fastson/sounds/243783/) | fastson |
+| Motor | [Diesel-drive2.wav](http://www.freesound.org/people/fastson/sounds/243773/) | fastson |
+| Applaus | [Small Crowd Clapping 2](http://www.freesound.org/people/snakebarney/sounds/138114/) | snakebarney |
+| Applaus | [clapping.wav](http://www.freesound.org/people/Clagnut/sounds/149465/) | Clagnut |
+| Donder | [Lightening.wav](http://www.freesound.org/people/chrscrwfrd18/sounds/156999/) | chrscrwfrd18 |
+| Donder | [20120202 Bangkok Thunderstorm](http://www.freesound.org/people/kijjaz/sounds/144891/) | kijjaz |
+| Kraaien | [ANML_M_Ext_Crows_Flock_Angry2.wav](http://www.freesound.org/people/conleec/sounds/173865/) | conleec |
+| Kraaien | [crow.wav](http://www.freesound.org/people/nigelcoop/sounds/75162/) | nigelcoop |
+| Kraaien | [crow 1](http://www.freesound.org/people/pepv/sounds/188287/) | pepv |
+| Kraaien | [crow.wav](http://www.freesound.org/people/UncleSigmund/sounds/138344/) | UncleSigmund |
+| Druppels | [Water drop](http://www.freesound.org/people/Elfman-Rox/sounds/156907/) | Elfman-Rox |
+| Druppels | [Water dripping on metal.wav](http://www.freesound.org/people/Adam_N/sounds/166324/) | Adam_N |
+| Druppels | [small water drops](http://www.freesound.org/people/arseniiv/sounds/257349/) | arseniiv |
+| Druppels | [Water splash 2.wav](http://www.freesound.org/people/Adam_N/sounds/164593/) | Adam_N |

@@ -74,9 +74,11 @@ De nummers komen uit de lijst met voorstellen van 22 december 2026.
 - [ ] Dj met een echt Suno-nummer en zijn losse sporen.
 - [ ] Stemvervormer, koor en klankjacht met de echte microfoon.
 - [ ] Stem uit tekst met de Nederlandse stemmen van het toestel.
+- [ ] Natuurlijke stemmen: hoe klinken ze, en hoe lang duurt een hoorspel op gsm en tablet?
 - [ ] 3D-stijl: loopt het vloeiend, hoe warm wordt het toestel, en blijft de beat strak?
 - [x] **Klankbord**: elke kit, map, thema of alle geluiden als knoppen die samen het hele scherm vullen. Een soundbank kan 48 klanken hebben.
 - [x] **Gsm en tablet delen** via één bestand in Google Drive. Alleen in de apk.
 - [x] **Schermen voor een tablet**, staand en liggend.
 - [x] **Quotes**: alleen echte opnames. Twee historische fragmenten, en je eigen WAV-bestanden via het klankbord.
 - [x] **3D-stijl**: 3D-toetsen, podium met boxen die meebewegen, lichtshow met lichtstoet, draaitafel en spiegelbal.
+- [x] **Hoorspel realistischer**: natuurlijke stemmen op het toestel, achtergronden zonder lus, ruimtes, pauzes en samenspel.

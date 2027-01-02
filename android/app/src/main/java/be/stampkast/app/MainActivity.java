@@ -33,6 +33,7 @@ public class MainActivity extends Activity {
     private Backup backup;
     private Speech speech;
     private Share share;
+    private Voices voices;
     private ValueCallback<Uri[]> fileResult;
     private PermissionRequest micRequest;
     /** De weergave is gecrasht: de pagina start dan opnieuw in de gewone stijl. */
@@ -101,12 +102,19 @@ public class MainActivity extends Activity {
         web.addJavascriptInterface(backup, "StampBackup");
         speech = new Speech(this);
         web.addJavascriptInterface(speech, "StampSpeaker");
+        voices = new Voices(this);
+        web.addJavascriptInterface(voices, "StampVoices");
         web.addJavascriptInterface(new Claude(this), "StampClaude");
         share = new Share(this);
         web.addJavascriptInterface(share, "StampShare");
         web.addJavascriptInterface(look, "StampLook");
         web.loadUrl(crashed ? START + "?stuk=1" : START);
         crashed = false;
+    }
+
+    /** Hier komt een gesproken zin terecht, tot de pagina hem ophaalt. */
+    java.io.File voiceFile(String id) {
+        return new java.io.File(getCacheDir(), "stem-" + id.replaceAll("[^0-9]", "") + ".wav");
     }
 
     View web() {
@@ -209,6 +217,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onDestroy() {
         speech.close();
+        voices.close();
         share.close();
         web.destroy();
         super.onDestroy();

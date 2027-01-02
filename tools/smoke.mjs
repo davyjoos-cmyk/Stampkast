@@ -128,6 +128,14 @@ ok('terugknop sluit het aftellen', await run(`stampBack();return document.getEle
 await run(`document.querySelector('#hta [data-n="2"]').click();document.getElementById('hmk').click()`);
 let hm = ''; for (let i = 0; i < 300; i++) { await sleep(500); hm = await run(`return document.getElementById('hms').textContent`); if (/^Klaar|lukte|ken ik/.test(hm)) break; }
 ok('hoorspel: ' + hm, /^Klaar/.test(hm));
+// Natuurlijke stemmen: het model echt ophalen, nakijken en er een hoorspel mee inspreken.
+ok('natuurlijke stemmen aangeboden', await run(`return stampStem.staat()==='weg'&&!document.getElementById('hst').hidden`));
+await run(`window.confirm=()=>true;document.getElementById('hsg').click()`);
+let st = ''; for (let i = 0; i < 300; i++) { await sleep(1000); st = await run(`return stampStem.staat()+' '+document.getElementById('hsl').textContent`); if (!/^bezig/.test(st)) break; }
+ok('stemmen opgehaald: ' + st, /^klaar/.test(st));
+const t0 = Date.now(); await run(`document.getElementById('hmk').click()`);
+for (let i = 0; i < 360; i++) { await sleep(500); hm = await run(`return document.getElementById('hmk').textContent+' '+document.getElementById('hms').textContent`); if (/^Maak hoorspel (Klaar|.*niet|.*lukte)/.test(hm)) break; }
+ok('hoorspel met natuurlijke stemmen in ' + Math.round((Date.now() - t0) / 1000) + ' s: ' + hm, /Klaar/.test(hm) && !/lukte/.test(hm));
 await run(`document.getElementById('hmp').click()`);
 for (let i = 0; i < 120; i++) { await sleep(500); hm = await run(`return document.getElementById('hms').textContent`); if (/mp3$|niet/.test(hm)) break; }
 ok('hoorspel bewaard: ' + hm, /^Klaar: .*mp3$/.test(hm));

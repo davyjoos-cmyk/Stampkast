@@ -34,6 +34,13 @@ jobs:
       - name: Pagina klaarzetten
         run: python3 tools/build_www.py
 
+      - name: Spraakmotor ophalen
+        # sherpa-onnx (Apache 2.0), vaste versie met controle op de inhoud
+        run: |
+          mkdir -p android/app/libs
+          curl -fsSL --retry 4 -o android/app/libs/sherpa-onnx.aar https://github.com/k2-fsa/sherpa-onnx/releases/download/v2.0.4/sherpa-onnx-2.0.4.aar
+          echo "1a0408dd0b315e20c2f7a340476c56e5581e923f44e0dc38e9f7750640905efc  android/app/libs/sherpa-onnx.aar" | sha256sum -c
+
       - name: Sleutel klaarzetten
         # De sleutel komt uit de geheimen STAMP_KS_B64 en STAMP_KS_PASS als die bestaan.
         # Anders uit de conceptrelease "sleutel". Een concept is alleen zichtbaar voor wie

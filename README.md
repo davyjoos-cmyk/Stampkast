@@ -25,6 +25,14 @@ Beats, kits, samples, eigen klanken, personages, hoorspelen, de setlijst en het 
 
 Het is één bestand en geen map, omdat de Drive-app andere apps geen hele map laat kiezen. Android vraagt of je het bestand kiest, dus de app kan niet bij de rest van je Drive. De code staat in `Share.java` (lezen en schrijven) en in de pagina (samenvoegen).
 
+## Hoorspel
+
+- **Natuurlijke stemmen** (alleen in de apk): tien stemmen die op het toestel zelf werken. Je haalt ze een keer op bij Feest en spel, Hoorspel: 145 MB. Daarna is geen internet nodig. Elk personage krijgt een eigen stem.
+- **Achtergronden** zonder hoorbare lus: regen, onweer, storm, wind, zee, haardvuur, krekels, nacht, bos, boerderij, stad, trein, tractor, kelder, spookhuis en applaus. Elk ander geluid mag ook.
+- **Ruimtes**: `[ruimte: kerk]` bepaalt de galm. De achtergrond zakt vanzelf als er iemand praat.
+
+De stemmen komen van Supertonic 3 (Supertone Inc.), omgezet door sherpa-onnx. Het model valt onder de [OpenRAIL-M-licentie](https://huggingface.co/Supertone/supertonic-3/blob/main/LICENSE). Die vraagt onder meer dat je erbij zegt dat de stem door een computer gemaakt is als je iets deelt, en dat je er geen echte personen mee nabootst. Het model staat niet in deze repository: de app haalt het van Hugging Face, op een vaste versie, en kijkt elk bestand na.
+
 ## 3D-stijl
 
 De toetsen, het podium en de lichtshow zijn echte 3D, getekend met eigen shaders (WebGL 2), zonder losse modellen of texturen. Kies bij Bewaren, onder Stijl:

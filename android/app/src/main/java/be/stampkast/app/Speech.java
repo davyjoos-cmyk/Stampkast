@@ -43,7 +43,7 @@ class Speech {
     }
 
     private File file(String id) {
-        return new File(app.getCacheDir(), "stem-" + id.replaceAll("[^0-9]", "") + ".wav");
+        return app.voiceFile(id);
     }
 
     /** Start de spraakmotor en stuurt de lijst met stemmen terug. */
