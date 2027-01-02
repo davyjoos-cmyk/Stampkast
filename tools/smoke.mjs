@@ -142,12 +142,9 @@ ok('dj speelt: ' + await run(`return document.getElementById('djt').textContent`
 await run(`document.getElementById('djg').click();document.querySelector('#hta [data-n="5"]').click();document.getElementById('rjt').value='Ik ga lopen';document.getElementById('rjz').click()`); await sleep(3000);
 ok('rijmhulp', await run(`return /kopen/.test(document.getElementById('rjl').textContent)`));
 ok('terugknop sluit het scherm', await run(`stampBack();return document.getElementById('hub').hidden`));
-await run(`document.getElementById('golive').click()`); await sleep(500);
-await run(`const m=document.getElementById('mvs');m.value='Katsing';m.onchange({target:m});const k=document.getElementById('mvk');k.value='1';k.onchange({target:k})`); await sleep(2200);
-ok('bewegingssensor: ' + await run(`return document.getElementById('mvm').textContent||'werkt'`), await run(`return document.getElementById('mvm').textContent===''`));
 // De 3D-stijl. De emulator heeft geen echte videokaart: daar blijft ze vanzelf uit, dus zetten we ze hier zelf aan.
-await run(`document.getElementById('live').hidden||stampBack();const e=document.getElementById('stl');e.value='3d';e.onchange({target:e})`);
-let d3 = ''; for (let i = 0; i < 30; i++) { await sleep(1000); d3 = await run(`return document.documentElement.classList.contains('d3')+' '+document.querySelectorAll('.k3').length+' '+!!document.querySelector('.p3')+' '+localStorage.getItem('stampkast-3dproef')+' '+document.getElementById('stm').textContent`); if (/^true [1-9] true null|^false/.test(d3)) break; }
+await run(`const e=document.getElementById('stl');e.value='3d';e.onchange({target:e})`);
+let d3 = ''; for (let i = 0; i < 60; i++) { await sleep(1000); d3 = await run(`return document.documentElement.classList.contains('d3')+' '+document.querySelectorAll('.k3').length+' '+!!document.querySelector('.p3')+' '+localStorage.getItem('stampkast-3dproef')+' '+document.getElementById('stm').textContent`); if (/^true [1-9] true null|^false/.test(d3)) break; }
 ok('3D-stijl tekent: ' + d3, /^true [1-9] true null/.test(d3));
 await run(`document.getElementById('play').click()`); await sleep(2500);
 ok('beat speelt in 3D', await run(`const r=document.getElementById('play').textContent==='Stop'&&document.querySelectorAll('.k3').length>1;document.getElementById('play').click();return r`));
@@ -155,5 +152,7 @@ ok('statusbalk volgt de stijl', await run(`return typeof StampLook==='object'`))
 await run(`const e=document.getElementById('stl');e.value='gewoon';e.onchange({target:e})`); await sleep(1000);
 ok('terug naar de gewone stijl', await run(`return !document.querySelector('.d3,.k3,.p3')`));
 await run(`document.getElementById('golive').click()`); await sleep(500);
+await run(`const m=document.getElementById('mvs');m.value='Katsing';m.onchange({target:m});const k=document.getElementById('mvk');k.value='1';k.onchange({target:k})`); await sleep(2200);
+ok('bewegingssensor: ' + await run(`return document.getElementById('mvm').textContent||'werkt'`), await run(`return document.getElementById('mvm').textContent===''`));
 ok('geen fouten ' + errors.join(' / '), !errors.length);
 ws.close();

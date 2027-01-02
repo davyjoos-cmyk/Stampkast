@@ -9,6 +9,7 @@ sleep 12
 adb exec-out screencap -p > shots/1-start.png
 PID=$(adb shell pidof be.stampkast.app | tr -d '\r')
 adb forward tcp:9222 "localabstract:webview_devtools_remote_$PID"
+adb shell settings put secure immersive_mode_confirmations confirmed
 R=0; node tools/smoke.mjs || R=1
 adb exec-out screencap -p > shots/2-live.png
 adb shell input keyevent KEYCODE_BACK; sleep 2
