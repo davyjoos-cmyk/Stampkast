@@ -78,4 +78,4 @@ De eerste build maakt die sleutel zelf en bewaart hem bij **Releases** in het co
 
 ## Licenties van onderdelen
 
-Lettertypes Figtree en Dela Gothic One (SIL OFL, zie `web/fonts`), MP3-omzetter lamejs (zie `web/lib`).
+Lettertypes Figtree en Dela Gothic One (SIL OFL, zie `web/fonts`), MP3-omzetter lamejs (zie `web/lib`). Spraakmotor sherpa-onnx (Apache 2.0) met ONNX Runtime (MIT).
