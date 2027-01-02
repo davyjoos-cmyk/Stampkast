@@ -11,6 +11,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.view.WindowManager;
 import android.webkit.PermissionRequest;
+import android.webkit.RenderProcessGoneDetail;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
@@ -34,6 +35,8 @@ public class MainActivity extends Activity {
     private Share share;
     private ValueCallback<Uri[]> fileResult;
     private PermissionRequest micRequest;
+    /** De weergave is gecrasht: de pagina start dan opnieuw in de gewone stijl. */
+    private static boolean crashed;
 
     @Override
     protected void onCreate(Bundle state) {
@@ -45,6 +48,8 @@ public class MainActivity extends Activity {
         web.setOverScrollMode(View.OVER_SCROLL_NEVER);
         web.setBackgroundColor(getColor(R.color.munt));
         setContentView(web);
+        Look look = new Look(this);
+        look.restore(web);
 
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
@@ -71,6 +76,13 @@ public class MainActivity extends Activity {
                 }
                 return true;
             }
+
+            @Override
+            public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) {
+                crashed = d.didCrash();
+                recreate();
+                return true;
+            }
         });
         web.setWebChromeClient(new WebChromeClient() {
             @Override
@@ -92,7 +104,13 @@ public class MainActivity extends Activity {
         web.addJavascriptInterface(new Claude(this), "StampClaude");
         share = new Share(this);
         web.addJavascriptInterface(share, "StampShare");
-        web.loadUrl(START);
+        web.addJavascriptInterface(look, "StampLook");
+        web.loadUrl(crashed ? START + "?stuk=1" : START);
+        crashed = false;
+    }
+
+    View web() {
+        return web;
     }
 
     /** Roept een functie in de pagina aan. */

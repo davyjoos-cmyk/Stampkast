@@ -25,6 +25,18 @@ Beats, kits, samples, eigen klanken, personages, hoorspelen, de setlijst en het 
 
 Het is één bestand en geen map, omdat de Drive-app andere apps geen hele map laat kiezen. Android vraagt of je het bestand kiest, dus de app kan niet bij de rest van je Drive. De code staat in `Share.java` (lezen en schrijven) en in de pagina (samenvoegen).
 
+## 3D-stijl
+
+De toetsen, het podium en de lichtshow zijn echte 3D, getekend met eigen shaders (WebGL 2), zonder losse modellen of texturen. Kies bij Bewaren, onder Stijl:
+
+- **3D**: tot 60 beelden per seconde. Dit is de standaard.
+- **3D, zuinig met de batterij**: 30 beelden, minder scherp.
+- **Gewoon**: het platte uiterlijk van voorheen.
+
+Het beeld staat stil als er niets gebeurt. Haalt het toestel het tempo niet, dan gaat eerst de scherpte omlaag en daarna het aantal beelden. Werkt WebGL 2 niet, of loopt het vast, dan zet de app zelf de gewone stijl aan.
+
+De toetsen worden precies op de plaats van de gewone knoppen getekend. De knoppen zelf blijven dus gewone knoppen, met hun tekst en bediening.
+
 ## Claude
 
 Bij **Feest en spel**, **Claude** kun je hoorspelen, beats, liedjesteksten en soundbanks laten schrijven. Je hebt een eigen API-sleutel met tegoed nodig van platform.claude.com.

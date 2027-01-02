@@ -145,5 +145,14 @@ ok('terugknop sluit het scherm', await run(`stampBack();return document.getEleme
 await run(`document.getElementById('golive').click()`); await sleep(500);
 await run(`const m=document.getElementById('mvs');m.value='Katsing';m.onchange({target:m});const k=document.getElementById('mvk');k.value='1';k.onchange({target:k})`); await sleep(2200);
 ok('bewegingssensor: ' + await run(`return document.getElementById('mvm').textContent||'werkt'`), await run(`return document.getElementById('mvm').textContent===''`));
+// De 3D-stijl. De emulator heeft geen echte videokaart: daar blijft ze vanzelf uit, dus zetten we ze hier zelf aan.
+await run(`document.getElementById('live').hidden||stampBack();const e=document.getElementById('stl');e.value='3d';e.onchange({target:e})`);
+let d3 = ''; for (let i = 0; i < 30; i++) { await sleep(1000); d3 = await run(`return D3.on+' '+(D3.K?D3.K.filter(k=>k.p).length:0)+' '+!!D3.P+' '+localStorage.getItem('stampkast-3dproef')+' '+document.getElementById('stm').textContent`); if (/^true [1-9] true null|^false/.test(d3)) break; }
+ok('3D-stijl tekent: ' + d3, /^true [1-9] true null/.test(d3));
+await run(`document.getElementById('play').click()`); await sleep(2500);
+ok('beat speelt in 3D', await run(`const r=document.getElementById('play').textContent==='Stop'&&D3.t>0;document.getElementById('play').click();return r`));
+ok('statusbalk volgt de stijl', await run(`return typeof StampLook==='object'`));
+await run(`const e=document.getElementById('stl');e.value='gewoon';e.onchange({target:e})`); await sleep(1000);
+ok('terug naar de gewone stijl', await run(`return !D3.on&&!document.querySelector('.k3,.p3')`));
 ok('geen fouten ' + errors.join(' / '), !errors.length);
 ws.close();
